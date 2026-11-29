@@ -6,6 +6,43 @@
 <meta name="description" content="EM1010: 133 câu từ 6 tài liệu, lời giải, luyện đề và flashcard tự luận offline.">
 <meta name="theme-color" content="#2859db">
 <title>Quản trị học đại cương | Ôn tập giữa kỳ 133 câu</title>
+<script>
+/* Theme preference is independent of quiz progress. */
+(function(){
+  var key='em1010_theme_v1';
+  var media=window.matchMedia('(prefers-color-scheme: dark)');
+  var choice=null;
+  try { choice=localStorage.getItem(key); } catch(e) {}
+  if(choice!=='light'&&choice!=='dark') choice=null;
+  function apply(theme){
+    document.documentElement.dataset.theme=theme;
+    document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#101722':'#2859db';
+    var button=document.getElementById('themeToggle');
+    if(button){
+      var dark=theme==='dark';
+      button.setAttribute('aria-pressed',String(dark));
+      button.setAttribute('aria-label',dark?'Chuyển sang chế độ sáng':'Chuyển sang chế độ tối');
+      button.title=dark?'Chuyển sang chế độ sáng':'Chuyển sang chế độ tối';
+      document.getElementById('themeIcon').textContent=dark?'☀':'☾';
+      document.getElementById('themeLabel').textContent=dark?'Sáng':'Tối';
+    }
+  }
+  function preferred(){return choice||(media.matches?'dark':'light');}
+  apply(preferred());
+  document.addEventListener('DOMContentLoaded',function(){
+    apply(preferred());
+    document.getElementById('themeToggle').addEventListener('click',function(){
+      choice=document.documentElement.dataset.theme==='dark'?'light':'dark';
+      try { localStorage.setItem(key,choice); } catch(e) {}
+      apply(choice);
+    });
+  });
+  function systemChanged(){if(!choice)apply(preferred());}
+  if(media.addEventListener)media.addEventListener('change',systemChanged);
+  else if(media.addListener)media.addListener(systemChanged);
+  window.addEventListener('storage',function(e){if(e.key===key||e.key===null){choice=e.key===key&&['light','dark'].includes(e.newValue)?e.newValue:null;apply(preferred());}});
+})();
+</script>
 <style>
 /* Chọn nhiều bài: thẻ có dấu tick, trạng thái được lưu trên thiết bị. */
 .lesson[aria-pressed="true"]{background:#f1f6ff;border-color:#2859db;box-shadow:0 0 0 2px #dbe6ff}
@@ -77,10 +114,61 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-
 @media(max-width:690px){.multi-hint{font-size:12px}.correct-answer{line-height:1.55}}
 
 .explain{background:#eef4ff;border:1px solid #d5e1fa;border-radius:11px;padding:12px 14px;margin-top:10px;color:var(--ink);white-space:pre-wrap;line-height:1.7;font-weight:400}.explain strong{color:#2449a8}.essay-input{width:100%;min-height:130px;resize:vertical;font:inherit;padding:12px;border:1px solid #cad5e7;border-radius:11px;color:var(--ink);background:white}.flash-question{font-weight:750;font-size:18px;white-space:pre-wrap;line-height:1.7}.flash-card{min-height:220px}.flash-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.flash-actions .btn{flex:1}.flash-nav{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:18px}.flash-answer{white-space:pre-wrap;font-size:15px;line-height:1.8}.flash-front{padding:18px;background:#f2f6ff;border:1px solid #d8e5ff;border-radius:13px;margin:12px 0}.flash-back{padding:18px;background:#f0faf4;border:1px solid #c1e5cf;border-radius:13px;margin:12px 0}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:690px){.tabs{grid-template-columns:1fr}.flash-question{font-size:16px}.flash-actions .btn{flex:1 1 40%}}
+
+/* Light / dark mode: preserve the original layout and all quiz states. */
+:root{color-scheme:light}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--stroke);border-radius:22px;background:var(--card);color:var(--ink);font-weight:800;padding:6px 12px;min-height:36px;white-space:nowrap;font-size:13px}
+.theme-toggle:hover{border-color:var(--blue);background:var(--pale)}
+.theme-icon{display:inline-grid;place-items:center;font-size:21px;line-height:1;width:19px;font-family:system-ui,sans-serif}
+html[data-theme="dark"]{color-scheme:dark;--bg:#101722;--card:#192332;--ink:#e9eff9;--sub:#aab8cb;--stroke:#354356;--blue:#91b3ff;--pale:#263a5b;--green:#77dba1;--greenbg:#17392d;--red:#ff9c9c;--redbg:#44282e;--gold:#f2ca81;--goldbg:#392f20;--shadow:0 10px 35px rgba(0,0,0,.22)}
+[data-theme="dark"] header,[data-theme="dark"] .stickbar{background:rgba(25,35,50,.97)}
+[data-theme="dark"] .hero{background:linear-gradient(115deg,#1b367e,#254b9c 68%,#325aac);color:#fff}
+[data-theme="dark"] .brand-icon,[data-theme="dark"] .btn.primary,[data-theme="dark"] .tab.active{background:#315fca;color:#fff;border-color:#527ce0}
+[data-theme="dark"] .btn.green{background:#167247;color:#fff}
+[data-theme="dark"] .local-pill{background:var(--greenbg);color:var(--green)}
+[data-theme="dark"] .meter{background:#34435a}
+[data-theme="dark"] .hero .meter{background:rgba(255,255,255,.25)}
+[data-theme="dark"] .tab,[data-theme="dark"] .btn.outline{background:var(--card);color:var(--blue);border-color:#4c6384}
+[data-theme="dark"] .tab:not(.active){color:var(--sub);border-color:var(--stroke)}
+[data-theme="dark"] .tab.active{background:#315fca;color:#fff;border-color:#527ce0}
+[data-theme="dark"] .select,[data-theme="dark"] #examQuestionCount,[data-theme="dark"] .search-input,[data-theme="dark"] .essay-input{background:#121c2a;color:var(--ink);border-color:#4a5b73}
+[data-theme="dark"] input::placeholder,[data-theme="dark"] textarea::placeholder{color:#9cabc1;opacity:1}
+[data-theme="dark"] .search-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #30466a}
+[data-theme="dark"] .btn{background:#2b394e;color:var(--ink)}
+[data-theme="dark"] .btn.primary{background:#315fca;color:#fff}
+[data-theme="dark"] .btn.green{background:#167247;color:#fff}
+[data-theme="dark"] .btn.danger{background:var(--redbg);color:var(--red)}
+[data-theme="dark"] .lesson,[data-theme="dark"] .q-card,[data-theme="dark"] .opt,[data-theme="dark"] .answer-timing label{background:var(--card);color:var(--ink);border-color:var(--stroke)}
+[data-theme="dark"] .lesson:hover,[data-theme="dark"] .opt:hover:not(:disabled){background:#23334b;border-color:#6688c4}
+[data-theme="dark"] .lesson[aria-pressed="true"],[data-theme="dark"] .lesson.active,[data-theme="dark"] .answer-timing label:has(input:checked){background:#263a5b;border-color:#749df6;box-shadow:0 0 0 2px #30466a}
+[data-theme="dark"] .lesson .selection-check{border-color:#8799b4}
+[data-theme="dark"] .lesson[aria-pressed="true"] .selection-check{background:#315fca;border-color:#749df6;color:#fff}
+[data-theme="dark"] .selected-scope,[data-theme="dark"] .chip,[data-theme="dark"] .tag,[data-theme="dark"] .opt .letter{background:var(--pale);color:var(--blue)}
+[data-theme="dark"] .opt.selected{background:#263a5b;border-color:#749df6}
+[data-theme="dark"] .q-card.right{background:linear-gradient(to bottom,var(--card) 45%,#1a3029);border-color:#477d60}
+[data-theme="dark"] .q-card.wrong{background:linear-gradient(to bottom,var(--card) 45%,#36252e);border-color:#985d65}
+[data-theme="dark"] .opt.right{background:var(--greenbg);border-color:#559e78}
+[data-theme="dark"] .opt.wrong{background:var(--redbg);border-color:#b46a76}
+[data-theme="dark"] .opt.right .letter{color:var(--green);background:#25513d}
+[data-theme="dark"] .opt.wrong .letter{color:var(--red);background:#60343c}
+[data-theme="dark"] .notice,[data-theme="dark"] .summary-box,[data-theme="dark"] .explain,[data-theme="dark"] .flash-front{background:#202f47;color:var(--ink);border-color:#405a80}
+[data-theme="dark"] .explain strong{color:var(--blue)}
+[data-theme="dark"] .notice.green,[data-theme="dark"] .flash-back{background:var(--greenbg);color:var(--ink);border-color:#42755c}
+[data-theme="dark"] .notice.gold,[data-theme="dark"] .feedback.undecided,[data-theme="dark"] .caution,[data-theme="dark"] .flagtext,[data-theme="dark"] .multi-hint,[data-theme="dark"] .priority-mini,[data-theme="dark"] .priority-action,[data-theme="dark"] .multi-chip{background:var(--goldbg);color:var(--gold);border-color:#80633b}
+[data-theme="dark"] .lesson.priority-group{background:#342d24;border-color:#80633b}
+[data-theme="dark"] .lesson.priority-group[aria-pressed="true"]{background:#45351f;border-color:#d9a75a;box-shadow:0 0 0 2px #594325}
+[data-theme="dark"] .qnote,[data-theme="dark"] #saveWarning{color:var(--gold)}
+[data-theme="dark"] .verified{background:var(--greenbg)!important;color:var(--green)!important}
+[data-theme="dark"] .unverified{background:var(--goldbg)!important;color:var(--gold)!important}
+[data-theme="dark"] .feedback.muted-bg{background:#2b394e;color:var(--sub)}
+[data-theme="dark"] .source-note,[data-theme="dark"] .source-details{color:var(--sub)}
+[data-theme="dark"] .multi-check,[data-theme="dark"] .opt.selected .multi-check{color:var(--blue)}
+@media(max-width:690px){.user-info{max-width:none;flex-wrap:nowrap;gap:5px;flex-shrink:0}.user-info .local-pill{display:none}.theme-toggle{padding:5px 9px;min-height:36px}.head .brand{min-width:0}.brand small{line-height:1.35}.q-card{scroll-margin-top:115px}}
+
 </style>
 </head>
 <body>
-<header><div class="head"><div class="brand"><span class="brand-icon">T</span><div><h1>Quản trị học <span style="color:var(--blue)">đại cương</span></h1><small>Giữa kỳ · 7 nhóm · 133 câu · Luyện đề tùy chọn</small></div></div><div class="user-info"><span class="local-pill" title="Trang hoạt động độc lập, không gửi dữ liệu lên máy chủ">✓ Dùng offline</span></div></div></header>
+<header><div class="head"><div class="brand"><span class="brand-icon">Q</span><div><h1>Quản trị học <span style="color:var(--blue)">đại cương</span></h1><small>Giữa kỳ · 7 nhóm · 133 câu · Luyện đề tùy chọn</small></div></div><div class="user-info"><button type="button" id="themeToggle" class="theme-toggle" aria-pressed="false" aria-label="Chuyển sang chế độ tối"><span id="themeIcon" class="theme-icon" aria-hidden="true">☾</span><span id="themeLabel" aria-hidden="true">Tối</span></button><span class="local-pill" title="Trang hoạt động độc lập, không gửi dữ liệu lên máy chủ">✓ Dùng offline</span></div></div></header>
 <main class="layout" id="app">
 <section class="panel hero"><h2>Ôn tập giữa kỳ Quản trị học đại cương</h2><p>133 câu từ 6 tài liệu, đã loại 50 lượt trùng theo tiêu chí ngân hàng. Mọi câu có lời giải; trắc nghiệm và đúng/sai chấm tự động, tự luận tự đối chiếu và luyện flashcard.</p><div class="stats"><div class="hero-stat"><strong id="stTotal">133</strong><small>Câu trong ngân hàng</small></div><div class="hero-stat"><strong id="stKnown">133</strong><small>Có lời giải</small></div><div class="hero-stat"><strong id="stReview">0</strong><small>Đã ôn qua</small></div><div class="hero-stat"><strong id="stExams">0</strong><small>Đề đã nộp</small></div></div><div class="meter"><div id="overallMeter"></div></div><p id="statDescription" class="tiny" style="margin-top:11px;color:#e6edff"></p></section>
 <div class="flagtext"><strong>Nguồn:</strong> 6 PDF (43 trang) · 133 câu (117 trắc nghiệm gồm 1 chọn nhiều, 10 đúng/sai, 6 tự luận/tình huống). Giữ các biến thể có ví dụ hoặc phương án khác nhau. Lời giải tham khảo; những câu có đáp án nguồn mâu thuẫn được ghi chú. Tiến độ lưu riêng cho ngân hàng mới.</div>
