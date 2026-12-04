@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Giải tích và Đại số HUST: ôn tập theo PDF, lời giải từng bước, luyện đề và flashcard offline.">
+<meta name="theme-color" content="#2859db">
+<title>Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng | Ôn tập Toán HUST</title>
+<script>
+/* Theme preference is independent of quiz progress. */
+(function(){
+  var key='hust_math_theme_v1';
+  var media=window.matchMedia('(prefers-color-scheme: dark)');
+  var choice=null;
+  try { choice=localStorage.getItem(key); } catch(e) {}
+  if(choice!=='light'&&choice!=='dark') choice=null;
+  function apply(theme){
+    document.documentElement.dataset.theme=theme;
+    document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#101722':'#2859db';
+    var button=document.getElementById('themeToggle');
+    if(button){
+      var dark=theme==='dark';
+      button.setAttribute('aria-pressed',String(dark));
+      button.setAttribute('aria-label',dark?'Chuyển sang chế độ sáng':'Chuyển sang chế độ tối');
+      button.title=dark?'Chuyển sang chế độ sáng':'Chuyển sang chế độ tối';
+      document.getElementById('themeIcon').textContent=dark?'☀':'☾';
+      document.getElementById('themeLabel').textContent=dark?'Sáng':'Tối';
+    }
+  }
+  function preferred(){return choice||(media.matches?'dark':'light');}
+  apply(preferred());
+  document.addEventListener('DOMContentLoaded',function(){
+    apply(preferred());
+    document.getElementById('themeToggle').addEventListener('click',function(){
+      choice=document.documentElement.dataset.theme==='dark'?'light':'dark';
+      try { localStorage.setItem(key,choice); } catch(e) {}
+      apply(choice);
+    });
+  });
+  function systemChanged(){if(!choice)apply(preferred());}
+  if(media.addEventListener)media.addEventListener('change',systemChanged);
+  else if(media.addListener)media.addListener(systemChanged);
+  window.addEventListener('storage',function(e){if(e.key===key||e.key===null){choice=e.key===key&&['light','dark'].includes(e.newValue)?e.newValue:null;apply(preferred());}});
+})();
+</script>
+<style>
+/* Chọn nhiều bài: thẻ có dấu tick, trạng thái được lưu trên thiết bị. */
+.lesson[aria-pressed="true"]{background:#f1f6ff;border-color:#2859db;box-shadow:0 0 0 2px #dbe6ff}
+.lesson .selection-check{border:2px solid #b7c5d9;color:transparent;border-radius:7px;width:21px;height:21px;display:inline-grid;place-items:center;flex:0 0 21px;font-weight:900;font-size:13px}
+.lesson[aria-pressed="true"] .selection-check{border-color:#2859db;background:#2859db;color:#fff}
+.lesson .lesson-title{display:flex;align-items:center;gap:9px}
+.lesson-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.selected-scope{font-weight:800;color:#244a9f;background:#eef3ff;padding:8px 12px;border-radius:10px}
+.selection-hint{font-size:13px;color:var(--sub);margin:8px 0}
+.answer-timing{padding:0;margin:17px 0;border:0;min-width:0}
+.answer-timing legend{font-weight:850;margin-bottom:8px}
+.answer-timing-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.answer-timing label{border:1px solid var(--stroke);border-radius:12px;display:flex;gap:10px;align-items:flex-start;padding:13px;cursor:pointer;background:#fff}
+.answer-timing label:has(input:checked){border-color:var(--blue);background:#f1f6ff;box-shadow:0 0 0 1px #bed0fd}
+.answer-timing input{accent-color:var(--blue);margin-top:5px;flex-shrink:0}
+.answer-timing strong{display:block;line-height:1.3}
+.answer-timing small{display:block;color:var(--sub);font-size:12px;margin-top:4px}
+@media(max-width:690px){.answer-timing-options{grid-template-columns:1fr}.lesson-actions .btn{flex:1}}
+
+:root{--bg:#f4f7fc;--card:#fff;--ink:#1c2942;--sub:#66768c;--stroke:#e0e7f1;--blue:#2859db;--pale:#edf3ff;--green:#0a854e;--greenbg:#e8f8ef;--red:#bc3434;--redbg:#fff0f0;--gold:#94631a;--goldbg:#fff8e8;--shadow:0 10px 35px rgba(25,50,95,.055)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #9bb9ff;outline-offset:2px}a{color:var(--blue)}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--stroke);backdrop-filter:blur(10px)}.head{max-width:1050px;margin:auto;padding:12px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between}.brand{display:flex;gap:11px;align-items:center}.brand-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:var(--blue);color:white;font-size:24px;font-weight:900}.brand h1{font-size:19px;line-height:1.2;margin:0}.brand small{color:var(--sub);display:block;font-size:12px}.user-info{display:flex;flex-wrap:wrap;align-items:center;justify-content:end;gap:9px}.local-pill{padding:6px 11px;border-radius:20px;background:#e9f8ef;color:#117547;font-size:13px;font-weight:800}.layout{max-width:1050px;margin:24px auto 130px;padding:0 20px}.panel{background:var(--card);border:1px solid var(--stroke);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}.hero{background:linear-gradient(115deg,#2451c6 0%,#356bdd 68%,#507bec 100%);color:white;border:0;overflow:hidden}.hero h2{font-size:25px;line-height:1.2;margin:0 0 7px}.hero p{margin:0;color:#e9efff}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-top:18px}.hero-stat{border:1px solid rgba(255,255,255,.23);background:rgba(255,255,255,.12);border-radius:13px;padding:12px}.hero-stat strong{font-size:22px;display:block;line-height:1.2}.hero-stat small{color:#eff3ff}.meter{height:8px;background:#e5ebf6;border-radius:100px;overflow:hidden}.meter>div{height:100%;width:0;background:var(--blue);transition:width .2s}.hero .meter{background:rgba(255,255,255,.25);margin-top:17px}.hero .meter>div{background:#fff}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab{border:1px solid var(--stroke);border-radius:12px;background:white;color:#53647c;font-weight:800;padding:11px 17px}.tab.active{color:white;background:var(--blue);border-color:var(--blue)}.section-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.section-head h2{font-size:19px;margin:0}.muted{color:var(--sub)}.tiny{font-size:12px}.control-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.select{background:white;border:1px solid #cad5e7;color:var(--ink);border-radius:11px;padding:10px 12px;max-width:100%;min-width:240px}.btn{border:0;background:#edf1f7;color:#2c3c54;font-weight:800;padding:10px 16px;border-radius:11px}.btn.primary{background:var(--blue);color:#fff}.btn.green{background:var(--green);color:#fff}.btn.outline{border:1px solid #bfcbe0;background:white;color:#2449a8}.btn.small{font-size:12px;padding:7px 11px}.btn.danger{background:#fff0f0;color:var(--red)}.lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:16px 0}.lesson{border:1px solid var(--stroke);padding:15px;border-radius:13px;background:#fff;text-align:left}.lesson:hover{border-color:#9fbcfa;background:#f9fbff}.lesson.active{border-color:var(--blue);box-shadow:0 0 0 2px #dbe6ff}.lesson-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.lesson-title{font-weight:800}.lesson small{color:var(--sub);display:block;margin-top:5px;min-height:32px}.lesson .meter{margin-top:11px;height:6px}.notice{border:1px solid #d8e4ff;background:#f5f8ff;color:#35568e;padding:12px 14px;border-radius:12px;margin:12px 0}.notice.gold{border-color:#f0d8a7;background:var(--goldbg);color:#875d20}.notice.green{border-color:#9dd7b9;background:var(--greenbg);color:#12683f}.row-between{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}.q-card{border:1px solid var(--stroke);background:#fff;border-radius:17px;padding:20px;margin:13px 0;scroll-margin-top:105px;box-shadow:var(--shadow)}.q-card.right{border-color:#8dd8ae;background:linear-gradient(to bottom,#fff 45%,#f4fff7)}.q-card.wrong{border-color:#eeb2b2;background:linear-gradient(to bottom,#fff 45%,#fff7f7)}.q-title{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 9px}.q-index{color:var(--blue);font-weight:900}.chip{border-radius:40px;background:var(--pale);color:#315bb2;font-size:12px;font-weight:800;padding:3px 9px}.qtext{font-size:16.5px;font-weight:780;line-height:1.6;margin:0 0 13px;white-space:pre-wrap}.opts{display:grid;gap:9px}.opt{width:100%;text-align:left;border:1px solid #dbe2ec;background:#fff;border-radius:11px;padding:12px;display:flex;gap:11px;color:var(--ink);align-items:flex-start}.opt:hover:not(:disabled){border-color:#9db9ed;background:#f8faff}.opt .letter{display:grid;place-items:center;flex:0 0 26px;width:26px;height:26px;border-radius:8px;background:#edf2ff;color:var(--blue);font-weight:900}.opt.selected{border-color:#789bfa;background:#edf3ff}.opt.right{border-color:#74c899;background:var(--greenbg)}.opt.right .letter{color:var(--green);background:#d2f2df}.opt.wrong{border-color:#df9a9a;background:var(--redbg)}.opt.wrong .letter{color:var(--red);background:#fbd8d8}.feedback{margin-top:10px;padding:10px 12px;border-radius:9px;font-weight:800}.feedback.right{color:var(--green);background:var(--greenbg)}.feedback.wrong{color:var(--red);background:var(--redbg)}.qnote{margin-top:9px;font-size:12px;color:#886129}.session-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.session-top h3{margin:0;font-size:18px}.session-top p{margin:3px 0 0;color:var(--sub)}.stickbar{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);border-top:1px solid var(--stroke);z-index:15;backdrop-filter:blur(9px)}.stick-inner{max-width:1050px;margin:auto;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.stick-inner b{font-size:13px}.stick-actions{display:flex;gap:8px;flex-wrap:wrap}.section-hidden{display:none!important}.summary-box{padding:18px;border-radius:14px;background:#f3f7ff;border:1px solid #d8e5ff;margin-bottom:16px}.summary-score{font-weight:900;font-size:36px;color:var(--blue)}.summary-score.pass{color:var(--green)}.legend{display:flex;flex-wrap:wrap;gap:12px;color:var(--sub);font-size:12px}.legend i{font-style:normal}.settings summary{font-weight:850;cursor:pointer}.settings p{margin:9px 0;color:var(--sub)}.settings-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.tag{font-size:12px;border-radius:8px;background:#edf5ff;color:#3a639b;padding:3px 7px}.empty{text-align:center;padding:30px;color:var(--sub)}
+@media(max-width:690px){.head,.layout,.stick-inner{padding-left:12px;padding-right:12px}.head{align-items:flex-start}.brand h1{font-size:17px}.brand small{font-size:11px}.brand-icon{width:36px;height:36px;font-size:19px}.user-info{max-width:50%}.layout{margin-top:12px}.panel{padding:16px;border-radius:14px}.hero h2{font-size:21px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.lesson-grid{grid-template-columns:1fr}.lesson small{min-height:auto}.q-card{padding:16px}.stick-inner{align-items:stretch}.stick-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.stick-actions .btn{font-size:12px;padding:9px 6px}.select{width:100%;min-width:0}.control-line{width:100%}.control-line .btn{flex:1}.tabs{display:grid;grid-template-columns:1fr 1fr}.tab{padding:10px 8px}.hero-stat strong{font-size:19px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Quản trị học đại cương – additional controls, preserving the uploaded MIL1210 interface style. */
+.lesson-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+.lesson{min-height:108px;text-align:left}
+.lesson[aria-pressed="true"]{background:#f1f6ff;border-color:#2859db;box-shadow:0 0 0 2px #dbe6ff}
+.verified{color:#0a854e!important;background:#e8f8ef!important}
+.unverified{color:#8b631c!important;background:#fff4d8!important}
+.feedback.undecided{background:#fff8e8;color:#735426;border:1px solid #f0dca5}
+.feedback.muted-bg{background:#f1f5fa;color:#64748b}
+.source-note{font-size:12px;color:#637487;margin-top:6px}
+.caution{margin:11px 0 0;padding:9px 12px;border-radius:10px;background:#fff8e8;color:#875b17;font-size:13px;border:1px solid #f2deaf}
+.review-action{margin-top:12px}
+.page-nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.page-nav .btn{min-width:134px}
+.q-card{scroll-margin-top:102px}
+.history-line{border-top:1px solid var(--stroke);padding:10px 0;gap:12px}
+.filter-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:15px 0}
+.filter-row label{display:flex;gap:7px;align-items:center;cursor:pointer;font-size:13px;color:var(--sub)}
+.filter-row input[type="checkbox"]{accent-color:var(--blue);width:17px;height:17px}
+.search-input{flex:1;min-width:220px;border:1px solid var(--stroke);padding:11px 12px;border-radius:11px;background:#fff;color:var(--ink);outline:none}
+.search-input:focus{border-color:#2859db;box-shadow:0 0 0 3px #dce7ff}
+.flagtext{padding:12px 15px;border:1px solid #e7d7b0;background:#fff9ea;border-radius:12px;color:#664d1c;margin-top:12px;font-size:13px}
+.source-details{font-size:13px;color:#596e87}
+#saveWarning{margin:8px 0;color:#9b451e}
+@media(max-width:690px){.lesson-grid{grid-template-columns:1fr}.page-nav{flex-wrap:wrap}.page-nav .btn{flex:1}.page-nav .muted{order:-1;width:100%;text-align:center}}
+/* Ô nhập số câu thi thử, dùng tốt trên điện thoại và máy tính. */
+.exam-count-label{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:800;color:var(--ink)}
+#examQuestionCount{width:100px;min-height:44px;padding:9px 12px;border:1px solid #cad5e7;border-radius:11px;background:#fff;color:var(--ink);font:inherit;font-weight:800}
+#examQuestionCount:focus-visible{outline:3px solid #9bb9ff;outline-offset:2px}
+@media(max-width:690px){.exam-count-label{justify-content:space-between;width:100%}#examQuestionCount{width:120px}}
+/* Đề ưu tiên: nhãn nhỏ trên ô chọn, giữ tông màu hiện tại. */
+.lesson.priority-group{border-color:#eccf8c;background:linear-gradient(130deg,#fffdf5,#fff8e9)}
+.lesson.priority-group[aria-pressed="true"]{border-color:#d99a22;background:linear-gradient(130deg,#fff9e5,#fff1c9);box-shadow:0 0 0 2px #ffe7ab}
+.priority-mini{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:850;line-height:1.35;white-space:nowrap;padding:4px 8px;border-radius:999px;color:#86591a;background:#fff0c8;border:1px solid #e9cf94}
+.priority-top{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.priority-action{border:1px solid #edc879;color:#795410;background:#fff5d8}
+@media(max-width:690px){.priority-mini{font-size:10px;white-space:normal}}
+
+/* Quản trị học – câu chọn nhiều đáp án. */
+.multi-hint{font-size:13px;color:#805d20;background:#fff8e8;border:1px solid #f2dfb0;padding:10px 13px;border-radius:10px;margin:4px 0 12px}
+.multi-chip{background:#fff0c9;color:#865716}
+.multi-check{font-size:21px;color:#5475b9;margin-left:auto;min-width:22px;line-height:1.2}
+.opt.selected .multi-check{color:#2456c7}
+.correct-answer{margin-top:6px;line-height:1.8;font-weight:700}
+@media(max-width:690px){.multi-hint{font-size:12px}.correct-answer{line-height:1.55}}
+
+.explain{background:#eef4ff;border:1px solid #d5e1fa;border-radius:11px;padding:12px 14px;margin-top:10px;color:var(--ink);white-space:pre-wrap;line-height:1.7;font-weight:400}.explain strong{color:#2449a8}.essay-input{width:100%;min-height:130px;resize:vertical;font:inherit;padding:12px;border:1px solid #cad5e7;border-radius:11px;color:var(--ink);background:white}.flash-question{font-weight:750;font-size:18px;white-space:pre-wrap;line-height:1.7}.flash-card{min-height:220px}.flash-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.flash-actions .btn{flex:1}.flash-nav{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:18px}.flash-answer{white-space:pre-wrap;font-size:15px;line-height:1.8}.flash-front{padding:18px;background:#f2f6ff;border:1px solid #d8e5ff;border-radius:13px;margin:12px 0}.flash-back{padding:18px;background:#f0faf4;border:1px solid #c1e5cf;border-radius:13px;margin:12px 0}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:690px){.tabs{grid-template-columns:1fr}.flash-question{font-size:16px}.flash-actions .btn{flex:1 1 40%}}
+
+/* Light / dark mode: preserve the original layout and all quiz states. */
+:root{color-scheme:light}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--stroke);border-radius:22px;background:var(--card);color:var(--ink);font-weight:800;padding:6px 12px;min-height:36px;white-space:nowrap;font-size:13px}
+.theme-toggle:hover{border-color:var(--blue);background:var(--pale)}
+.theme-icon{display:inline-grid;place-items:center;font-size:21px;line-height:1;width:19px;font-family:system-ui,sans-serif}
+html[data-theme="dark"]{color-scheme:dark;--bg:#101722;--card:#192332;--ink:#e9eff9;--sub:#aab8cb;--stroke:#354356;--blue:#91b3ff;--pale:#263a5b;--green:#77dba1;--greenbg:#17392d;--red:#ff9c9c;--redbg:#44282e;--gold:#f2ca81;--goldbg:#392f20;--shadow:0 10px 35px rgba(0,0,0,.22)}
+[data-theme="dark"] header,[data-theme="dark"] .stickbar{background:rgba(25,35,50,.97)}
+[data-theme="dark"] .hero{background:linear-gradient(115deg,#1b367e,#254b9c 68%,#325aac);color:#fff}
+[data-theme="dark"] .brand-icon,[data-theme="dark"] .btn.primary,[data-theme="dark"] .tab.active{background:#315fca;color:#fff;border-color:#527ce0}
+[data-theme="dark"] .btn.green{background:#167247;color:#fff}
+[data-theme="dark"] .local-pill{background:var(--greenbg);color:var(--green)}
+[data-theme="dark"] .meter{background:#34435a}
+[data-theme="dark"] .hero .meter{background:rgba(255,255,255,.25)}
+[data-theme="dark"] .tab,[data-theme="dark"] .btn.outline{background:var(--card);color:var(--blue);border-color:#4c6384}
+[data-theme="dark"] .tab:not(.active){color:var(--sub);border-color:var(--stroke)}
+[data-theme="dark"] .tab.active{background:#315fca;color:#fff;border-color:#527ce0}
+[data-theme="dark"] .select,[data-theme="dark"] #examQuestionCount,[data-theme="dark"] .search-input,[data-theme="dark"] .essay-input{background:#121c2a;color:var(--ink);border-color:#4a5b73}
+[data-theme="dark"] input::placeholder,[data-theme="dark"] textarea::placeholder{color:#9cabc1;opacity:1}
+[data-theme="dark"] .search-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #30466a}
+[data-theme="dark"] .btn{background:#2b394e;color:var(--ink)}
+[data-theme="dark"] .btn.primary{background:#315fca;color:#fff}
+[data-theme="dark"] .btn.green{background:#167247;color:#fff}
+[data-theme="dark"] .btn.danger{background:var(--redbg);color:var(--red)}
+[data-theme="dark"] .lesson,[data-theme="dark"] .q-card,[data-theme="dark"] .opt,[data-theme="dark"] .answer-timing label{background:var(--card);color:var(--ink);border-color:var(--stroke)}
+[data-theme="dark"] .lesson:hover,[data-theme="dark"] .opt:hover:not(:disabled){background:#23334b;border-color:#6688c4}
+[data-theme="dark"] .lesson[aria-pressed="true"],[data-theme="dark"] .lesson.active,[data-theme="dark"] .answer-timing label:has(input:checked){background:#263a5b;border-color:#749df6;box-shadow:0 0 0 2px #30466a}
+[data-theme="dark"] .lesson .selection-check{border-color:#8799b4}
+[data-theme="dark"] .lesson[aria-pressed="true"] .selection-check{background:#315fca;border-color:#749df6;color:#fff}
+[data-theme="dark"] .selected-scope,[data-theme="dark"] .chip,[data-theme="dark"] .tag,[data-theme="dark"] .opt .letter{background:var(--pale);color:var(--blue)}
+[data-theme="dark"] .opt.selected{background:#263a5b;border-color:#749df6}
+[data-theme="dark"] .q-card.right{background:linear-gradient(to bottom,var(--card) 45%,#1a3029);border-color:#477d60}
+[data-theme="dark"] .q-card.wrong{background:linear-gradient(to bottom,var(--card) 45%,#36252e);border-color:#985d65}
+[data-theme="dark"] .opt.right{background:var(--greenbg);border-color:#559e78}
+[data-theme="dark"] .opt.wrong{background:var(--redbg);border-color:#b46a76}
+[data-theme="dark"] .opt.right .letter{color:var(--green);background:#25513d}
+[data-theme="dark"] .opt.wrong .letter{color:var(--red);background:#60343c}
+[data-theme="dark"] .notice,[data-theme="dark"] .summary-box,[data-theme="dark"] .explain,[data-theme="dark"] .flash-front{background:#202f47;color:var(--ink);border-color:#405a80}
+[data-theme="dark"] .explain strong{color:var(--blue)}
+[data-theme="dark"] .notice.green,[data-theme="dark"] .flash-back{background:var(--greenbg);color:var(--ink);border-color:#42755c}
+[data-theme="dark"] .notice.gold,[data-theme="dark"] .feedback.undecided,[data-theme="dark"] .caution,[data-theme="dark"] .flagtext,[data-theme="dark"] .multi-hint,[data-theme="dark"] .priority-mini,[data-theme="dark"] .priority-action,[data-theme="dark"] .multi-chip{background:var(--goldbg);color:var(--gold);border-color:#80633b}
+[data-theme="dark"] .lesson.priority-group{background:#342d24;border-color:#80633b}
+[data-theme="dark"] .lesson.priority-group[aria-pressed="true"]{background:#45351f;border-color:#d9a75a;box-shadow:0 0 0 2px #594325}
+[data-theme="dark"] .qnote,[data-theme="dark"] #saveWarning{color:var(--gold)}
+[data-theme="dark"] .verified{background:var(--greenbg)!important;color:var(--green)!important}
+[data-theme="dark"] .unverified{background:var(--goldbg)!important;color:var(--gold)!important}
+[data-theme="dark"] .feedback.muted-bg{background:#2b394e;color:var(--sub)}
+[data-theme="dark"] .source-note,[data-theme="dark"] .source-details{color:var(--sub)}
+[data-theme="dark"] .multi-check,[data-theme="dark"] .opt.selected .multi-check{color:var(--blue)}
+@media(max-width:690px){.user-info{max-width:none;flex-wrap:nowrap;gap:5px;flex-shrink:0}.user-info .local-pill{display:none}.theme-toggle{padding:5px 9px;min-height:36px}.head .brand{min-width:0}.brand small{line-height:1.35}.q-card{scroll-margin-top:115px}}
+
+
+/* Mathematics bank additions */
+.qtext,.flash-question{font-weight:650;line-height:1.85;overflow-wrap:anywhere}.opts .opt>span:nth-child(2){font-size:17px;line-height:1.6;overflow-wrap:anywhere}.explain,.flash-answer{font-size:15px;line-height:1.9;overflow-wrap:anywhere}.explain{padding:16px}.lesson-title{overflow-wrap:anywhere;min-width:0}.lesson-top strong{white-space:nowrap}.stickbar[hidden]{display:none}.q-card .opt:disabled{opacity:1}.q-card .opt:disabled:not(.right):not(.wrong){opacity:.75}.q-card .qtext{font-variant-numeric:lining-nums}.flash-front,.flash-back{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand"><span class="brand-icon">∫</span><div><h1>Giải tích &amp; Đại số <span style="color:var(--blue)">HUST</span></h1><small><span id="brandMeta">Ngân hàng đề · Luyện tập</span></small></div></div><div class="user-info"><button type="button" id="themeToggle" class="theme-toggle" aria-pressed="false" aria-label="Chuyển sang chế độ tối"><span id="themeIcon" class="theme-icon" aria-hidden="true">☾</span><span id="themeLabel" aria-hidden="true">Tối</span></button><span class="local-pill" title="Trang hoạt động độc lập, không gửi dữ liệu lên máy chủ">✓ Dùng offline</span></div></div></header>
+<main class="layout" id="app">
+<section class="panel hero"><h2>Ôn tập Giải tích &amp; Đại số HUST</h2><p>Ôn theo từng tài liệu PDF, luyện trắc nghiệm có lời giải từng bước hoặc tự giải bằng flashcard. Ngân hàng có thể bổ sung nhiều bộ đề.</p><div class="stats"><div class="hero-stat"><strong id="stTotal">0</strong><small>Câu trong ngân hàng</small></div><div class="hero-stat"><strong id="stKnown">0</strong><small>Có lời giải</small></div><div class="hero-stat"><strong id="stReview">0</strong><small>Đã ôn qua</small></div><div class="hero-stat"><strong id="stExams">0</strong><small>Đề đã nộp</small></div></div><div class="meter"><div id="overallMeter"></div></div><p id="statDescription" class="tiny" style="margin-top:11px;color:#e6edff"></p></section>
+<div class="flagtext" id="sourceInfo"></div>
+<nav class="tabs" aria-label="Chế độ học"><button class="tab active" id="tabPractice" aria-pressed="true" type="button">📚 Ôn tập theo bộ đề</button><button class="tab" id="tabExam" aria-pressed="false" type="button">📝 Luyện đề tùy chọn</button><button class="tab" id="tabFlash" aria-pressed="false" type="button">🗂 Flashcard bài toán</button></nav>
+<section id="practiceArea">
+<section class="panel"><div class="section-head"><h2>Chọn bộ đề để ôn</h2><span class="tag" id="groupCount"></span></div><p class="muted" style="margin-top:0">Mỗi PDF là một bộ đề. Chọn một hoặc nhiều bộ để ôn; tất cả câu hiện có đều có 4 phương án và lời giải. Tiến độ lưu trên trình duyệt.</p>
+<div class="lesson-actions"><button id="selectAllGroups" class="btn small outline" type="button">Chọn tất cả bộ đề</button><button id="clearGroups" class="btn small" type="button">Bỏ chọn</button><span id="selectedScope" class="selected-scope" aria-live="polite">—</span></div>
+<div id="groups" class="lesson-grid"></div>
+<div class="filter-row"><input id="searchQuestion" class="search-input" type="search" placeholder="Tìm theo ID, mức độ, từ khóa hoặc công thức..."><label class="section-hidden"><input id="practiceKeyOnly" type="checkbox"> Chỉ lấy câu có đáp án</label></div>
+<div class="control-line"><button id="startPractice" class="btn primary" type="button">Bắt đầu ôn tập</button><button id="startMistakes" class="btn outline" type="button">Ôn câu chưa làm đúng</button></div>
+<p class="tiny muted" style="margin-top:12px">Mỗi trang hiển thị 20 câu. Các câu được giữ mã nguồn và số thứ tự gốc để dễ tra cứu.</p></section>
+<div id="practiceSession"></div>
+</section>
+<section id="examArea" class="section-hidden">
+<section class="panel"><div class="section-head"><h2>Thi thử ngẫu nhiên</h2><span class="tag">Tự chọn số câu</span></div><p class="muted" style="margin-top:0">Nhập số câu muốn thi thử. Hệ thống lấy câu ngẫu nhiên theo bộ đề và đảo phương án trắc nghiệm.</p>
+<fieldset class="answer-timing"><legend>Thời điểm xem đáp án</legend><div class="answer-timing-options"><label><input name="answerTiming" type="radio" value="immediate"><span><strong>⚡ Xem đáp án ngay</strong><small>Đã chọn không thể sửa; câu đúng tự cuộn, câu sai dừng lại.</small></span></label><label><input name="answerTiming" type="radio" value="after20" checked><span><strong>🔒 Làm xong đề rồi xem</strong><small>Có thể sửa đáp án trước khi nộp bài.</small></span></label></div></fieldset>
+<div class="filter-row section-hidden"><input id="examKeyOnly" type="checkbox" checked><input id="examEssay" type="checkbox"></div>
+<div class="control-line"><select id="examScope" class="select" aria-label="Nguồn câu thi"><option value="all">Toàn bộ ngân hàng</option></select><label for="examQuestionCount" class="exam-count-label">Số câu muốn ôn <input id="examQuestionCount" type="number" min="1" max="27" step="1" value="20" inputmode="numeric" aria-describedby="examLimitHint"></label><button id="newExam" class="btn primary" type="button">Tạo đề mới</button></div><p class="tiny muted" id="examLimitHint" aria-live="polite" style="margin-top:12px">Nhập số câu tùy phạm vi đã chọn.</p><p class="tiny muted" style="margin-top:5px">Đáp án được đảo trong mỗi đề thi thử. Câu trùng được ưu tiên loại khi lấy mẫu; vẫn giữ trong ngân hàng.</p>
+</section>
+<div id="examSession"></div>
+<section class="panel"><div class="section-head"><h2>Lịch sử luyện đề</h2><span class="tag">Lưu trên thiết bị</span></div><div id="examHistory"></div></section>
+</section>
+<section id="flashArea" class="section-hidden"><section class="panel"><div class="section-head"><h2>Flashcard bài toán</h2><span class="tag" id="flashCount"></span></div><p class="muted">Đọc đề, tự giải trên giấy rồi lật thẻ để đối chiếu lời giải từng bước. Tự đánh giá mức độ nhớ; thẻ chưa thuộc sẽ được ưu tiên ôn lại.</p><div class="control-line"><button class="btn primary" id="flashAll">Ôn bộ đã chọn</button><button class="btn outline" id="flashDue">Ôn thẻ chưa thuộc</button><button class="btn" id="flashShuffle">Xáo trộn thẻ</button></div><p class="tiny muted">Phạm vi flashcard lấy theo các bộ đề đã chọn ở tab Ôn tập.</p><p id="flashStats" class="muted tiny"></p></section><div id="flashSession"></div></section><section class="panel settings"><details><summary>⚙️ Sao lưu / khôi phục tiến độ (không cần tài khoản)</summary><p>Trang là một file HTML duy nhất, có thể mở trên máy tính hoặc điện thoại mà không cần Internet. Tiến độ được lưu cục bộ trong trình duyệt. Khi đổi máy hoặc xóa dữ liệu trình duyệt, bạn có thể xuất và nhập file sao lưu JSON.</p><div class="settings-actions"><button id="exportProgress" type="button" class="btn small primary">Xuất tiến độ JSON</button><label for="importProgress" class="btn small outline" style="cursor:pointer">Nhập tiến độ JSON</label><input id="importProgress" type="file" accept="application/json,.json" hidden></div><div id="backupMessage" class="tiny muted" style="margin-top:10px" role="status"></div><p class="tiny muted">Một số trình duyệt có thể hạn chế localStorage khi mở từ file:// hoặc chế độ riêng tư; hãy sao lưu JSON định kỳ để tránh mất tiến độ.</p><p id="saveWarning" hidden>Trình duyệt không cho phép lưu tự động. Hãy thử mở HTML bằng trình duyệt khác.</p></details></section>
+</main>
+<footer class="stickbar" id="bottom" hidden><div class="stick-inner"><b id="bottomInfo">Chưa có lượt ôn</b><div class="stick-actions"><button class="btn outline" id="jumpPending">Đến câu chưa làm</button><button class="btn" id="restartSession">Làm lại / Đề mới</button><button class="btn primary" id="finishSession">Tổng kết</button><button class="btn green" id="retryErrors" hidden>Luyện lại câu sai</button></div></div></footer>
+<script>
+// BANK UPDATE: append one SOURCES record per PDF and its BANK rows; keep existing IDs, storage key and answer revision unchanged unless correcting prior answers.
+const SOURCES=[{"id":"GT-AREA-001","title":"Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng","subject":"Giải tích","description":"PDF 3 trang · Mức độ 2–4","file":"Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng.pdf"}];
+const BANK=[{"group":"GT-AREA-001","number":1,"page":1,"question":"Tính diện tích hình phẳng giới hạn bởi:\ny = x² + 4; x − y + 4 = 0.","options":{"A":"1/3","B":"1/2","C":"1/6","D":"2/3"},"answer":"C","type":"choice","id":"GT-AREA-001-1040","originLabel":"Giải tích · Mức độ 2 · ID 1040","level":2,"originalId":1040,"answerSource":"Lời giải biên soạn · PDF trang 1 (đề gốc không có đáp án)","sourceFile":"Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng.pdf","notes":[],"explanation":"Bước 1. Viết đường thẳng dưới dạng y = x + 4.\nBước 2. Tìm giao điểm: x² + 4 = x + 4 ⇔ x² − x = 0 ⇔ x(x − 1) = 0 ⇒ x = 0 hoặc x = 1.\nBước 3. Trên [0; 1], x − x² = x(1 − x) ≥ 0, nên đường thẳng nằm phía trên parabol.\nBước 4. S = ∫₀¹ [(x + 4) − (x² + 4)] dx = ∫₀¹ (x − x²) dx\n= [x²/2 − x³/3]₀¹ = 1/2 − 1/3 = 1/6."},{"group":"GT-AREA-001","number":2,"page":1,"question":"Tính diện tích hình phẳng giới hạn bởi:\ny = x³; y = x; y = 2x.\nTính tổng hai miền có biên gồm cả ba đường.","options":{"A":"3/2","B":"3/4","C":"1/2","D":"5/2"},"answer":"A","type":"choice","id":"GT-AREA-001-1041","originLabel":"Giải tích · Mức độ 2 · ID 1041","level":2,"originalId":1041,"answerSource":"Lời giải biên soạn · PDF trang 1 (đề gốc không có đáp án)","sourceFile":"Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng.pdf","notes":["Đề gốc chưa nêu rõ miền; xét hai miền có biên gồm cả ba đường. Nếu tính mọi miền hữu hạn do ba đường chia ra, tổng là 2."],"explanation":"Bước 1. Tìm giao điểm: x³ = x ⇔ x(x² − 1) = 0 ⇒ x = 0, ±1; x³ = 2x ⇔ x(x² − 2) = 0 ⇒ x = 0, ±√2. Hai đường thẳng gặp nhau tại O.\nBước 2. Vì các hàm đều lẻ, hai miền có biên gồm cả ba đường đối xứng qua O. Tính miền phải rồi nhân 2. Với 0 ≤ x ≤ 1, biên trên là 2x, biên dưới là x; với 1 ≤ x ≤ √2, biên dưới là x³.\nBước 3. S = 2[∫₀¹ x dx + ∫₁^√2 (2x − x³) dx].\nI₁ = [x²/2]₀¹ = 1/2.\nI₂ = [x² − x⁴/4]₁^√2 = (2 − 4/4) − (1 − 1/4) = 1/4.\nVậy S = 2(1/2 + 1/4) = 3/2."},{"group":"GT-AREA-001","number":3,"page":1,"question":"Tính diện tích hình phẳng giới hạn bởi:\ny = x² + 4; x − y + 4 = 0.","options":{"A":"1/4","B":"2/3","C":"1/3","D":"1/6"},"answer":"D","type":"choice","id":"GT-AREA-001-2490","originLabel":"Giải tích · Mức độ 2 · ID 2490","level":2,"originalId":2490,"answerSource":"Lời giải biên soạn · PDF trang 1 (đề gốc không có đáp án)","sourceFile":"Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng.pdf","notes":["Trùng nội dung câu 1; giữ nguyên ID nguồn."],"explanation":"Bước 1. Viết đường thẳng dưới dạng y = x + 4.\nBước 2. Tìm giao điểm: x² + 4 = x + 4 ⇔ x² − x = 0 ⇔ x(x − 1) = 0 ⇒ x = 0 hoặc x = 1.\nBước 3. Trên [0; 1], x − x² = x(1 − x) ≥ 0, nên đường thẳng nằm phía trên parabol.\nBước 4. S = ∫₀¹ [(x + 4) − (x² + 4)] dx = ∫₀¹ (x − x²) dx\n= [x²/2 − x³/3]₀¹ = 1/2 − 1/3 = 1/6."},{"group":"GT-AREA-001","number":4,"page":1,"question":"Tính diện tích hình phẳng giới hạn bởi:\ny = x³; y = x; y = 2x.\nTính tổng hai miền có biên gồm cả ba đường.","options":{"A":"3/4","B":"3/2","C":"4/3","D":"3"},"answer":"B","type":"choice","id":"GT-AREA-001-2491","originLabel":"Giải tích · Mức độ 2 · ID 2491","level":2,"originalId":2491,"answerSource":"Lời giải biên soạn · PDF trang 1 (đề gốc không có đáp án)","sourceFile":"Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng.pdf","notes":["Trùng nội dung câu 2; sử dụng cùng quy ước miền."],"explanation":"Bước 1. Tìm giao điểm: x³ = x ⇔ x(x² − 1) = 0 ⇒ x = 0, ±1; x³ = 2x ⇔ x(x² − 2) = 0 ⇒ x = 0, ±√2. Hai đường thẳng gặp nhau tại O.\nBước 2. Vì các hàm đều lẻ, hai miền có biên gồm cả ba đường đối xứng qua O. Tính miền phải rồi nhân 2. Với 0 ≤ x ≤ 1, biên trên là 2x, biên dưới là x; với 1 ≤ x ≤ √2, biên dưới là x³.\nBước 3. S = 2[∫₀¹ x dx + ∫₁^√2 (2x − x³) dx].\nI₁ = [x²/2]₀¹ = 1/2.\nI₂ = [x² − x⁴/4]₁^√2 = (2 − 4/4) − (1 − 1/4) = 1/4.\nVậy S = 2(1/2 + 1/4) = 3/2."},{"group":"GT-AREA-001","number":5,"page":1,"question":"Tính diện tích hình phẳng giới hạn bởi:\ny = x²; x + y = 2.","options":{"A":"9/2","B":"3/2","C":"27/2","D":"11/2"},"answer":"A","type":"choice","id":"GT-AREA-001-2494","originLabel":"Giải tích · Mức độ 2 · ID 2494","level":2,"originalId":2494,"answerSource":"Lời giải biên soạn · PDF trang 1 (đề gốc không có đáp án)","sourceFile":"Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng.pdf","notes":[],"explanation":"Bước 1. y = 2 − x. Tìm giao điểm: x² = 2 − x ⇔ x² + x − 2 = (x + 2)(x − 1) = 0 ⇒ x = −2, 1.\nBước 2. Trên [−2; 1], 2 − x − x² = (1 − x)(x + 2) ≥ 0.\nBước 3. S = ∫₋₂¹ (2 − x − x²) dx = [2x − x²/2 − x³/3]₋₂¹\n= (2 − 1/2 − 1/3) − (−4 − 2 + 8/3)\n= 7/6 + 10/3 = 9/2."},{"group":"GT-AREA-001","number":6,"page":1,"question":"Tính diện tích hình phẳng giới hạn bởi:\nx + y = 0; y = 2x − x².","options":{"A":"9","B":"3/2","C":"9/2","D":"27/2"},"answer":"C","type":"choice","id":"GT-AREA-001-2495","originLabel":"Giải tích · Mức độ 2 · ID 2495","level":2,"originalId":2495,"answerSource":"Lời giải biên soạn · PDF trang 1 (đề gốc không có đáp án)","sourceFile":"Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng.pdf","notes":[],"explanation":"Bước 1. y = −x. Giao điểm: 2x − x² = −x ⇔ x(3 − x) = 0 ⇒ x = 0, 3.\nBước 2. Trên [0; 3], (2x − x²) − (−x) = x(3 − x) ≥ 0.\nBước 3. S = ∫₀³ (3x − x²) dx = [3x²/2 − x³/3]₀³\n= 27/2 − 27/3 = 27/2 − 9 = 9/2."},{"group":"GT-AREA-001","number":7,"page":1,"question":"Tính diện tích hình phẳng giới hạn bởi:\ny = 2ˣ; y = 2; x = 0.","options":{"A":"1/ln 2","B":"2 − 1/ln 2","C":"2 − ln 2","D":"2/ln 2 − 1"},"answer":"B","type":"choice","id":"GT-AREA-001-2496","originLabel":"Giải tích · Mức độ 2 · ID 2496","level":2,"originalId":2496,"answerSource":"Lời giải biên soạn · PDF trang 1 (đề gốc không có đáp án)","sourceFile":"Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng.pdf","notes":[],"explanation":"Bước 1. 2ˣ = 2 ⇒ x = 1. Cận trái là x = 0.\nBước 2. Vì 2ˣ ≤ 2 trên [0; 1], S = ∫₀¹ (2 − 2ˣ) dx.\nBước 3. Dùng (2ˣ)′ = 2ˣ ln 2, nên ∫2ˣ dx = 2ˣ/ln 2 + C.\nS = [2x − 2ˣ/ln 2]₀¹ = (2 − 2/ln 2) − (−1/ln 2) = 2 − 1/ln 2."},{"group":"GT-AREA-001","number":8,"page":1,"question":"Tính diện tích hình phẳng giới hạn bởi:\ny = x; y = x + sin(2x); 0 ≤ x ≤ π.","options":{"A":"0","B":"1","C":"4","D":"2"},"answer":"D","type":"choice","id":"GT-AREA-001-2499","originLabel":"Giải tích · Mức độ 2 · ID 2499","level":2,"originalId":2499,"answerSource":"Lời giải biên soạn · PDF trang 1 (đề gốc không có đáp án)","sourceFile":"Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng.pdf","notes":[],"explanation":"Bước 1. Giao điểm: sin(2x) = 0 ⇒ 2x = kπ ⇒ x = 0, π/2, π trong đoạn đã cho.\nBước 2. sin(2x) ≥ 0 trên [0; π/2] và ≤ 0 trên [π/2; π].\nBước 3. S = ∫₀^π |sin(2x)| dx = ∫₀^π/2 sin(2x) dx − ∫_π/2^π sin(2x) dx.\nI₁ = [−cos(2x)/2]₀^π/2 = 1/2 + 1/2 = 1.\nI₂ = [cos(2x)/2]_π/2^π = 1/2 + 1/2 = 1.\nVậy S = 2."},{"group":"GT-AREA-001","number":9,"page":1,"question":"Tính diện tích hình phẳng giới hạn bởi:\ny = |lg x|; y = 0; x = 0,1; x = 10.","options":{"A":"99/10","B":"9 − 9/ln 10","C":"99/10 − 81/(10 ln 10)","D":"99/10 − 99/(10 ln 10)"},"answer":"C","type":"choice","id":"GT-AREA-001-2501","originLabel":"Giải tích · Mức độ 2 · ID 2501","level":2,"originalId":2501,"answerSource":"Lời giải biên soạn · PDF trang 1 (đề gốc không có đáp án)","sourceFile":"Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng.pdf","notes":[],"explanation":"Bước 1. lg x = ln x/ln 10; lg x ≤ 0 trên [0,1; 1], ≥ 0 trên [1; 10].\nBước 2. S = (−∫₀.₁¹ ln x dx + ∫₁¹⁰ ln x dx)/ln 10.\nBước 3. Tính ∫ln x dx bằng từng phần: u = ln x, dv = dx ⇒ du = dx/x, v = x. Vậy ∫ln x dx = x ln x − ∫dx = x ln x − x + C.\nBước 4. S₁ = −[x ln x − x]₀.₁¹/ln 10 = 0,9/ln 10 − 0,1.\nS₂ = [x ln x − x]₁¹⁰/ln 10 = 10 − 9/ln 10.\nS = S₁ + S₂ = 9,9 − 8,1/ln 10 = 99/10 − 81/(10 ln 10)."},{"group":"GT-AREA-001","number":10,"page":2,"question":"Tính diện tích hình phẳng giới hạn bởi:\ny = x³; y = x; y = 4x; x ≥ 0.\nXét miền có biên gồm cả ba đường.","options":{"A":"15/2","B":"15/4","C":"9/4","D":"3/2"},"answer":"B","type":"choice","id":"GT-AREA-001-2838","originLabel":"Giải tích · Mức độ 2 · ID 2838","level":2,"originalId":2838,"answerSource":"Lời giải biên soạn · PDF trang 2 (đề gốc không có đáp án)","sourceFile":"Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng.pdf","notes":["Nếu tính cả miền nhỏ giữa y = x và y = x³ thì tổng mọi miền hữu hạn là 4."],"explanation":"Bước 1. x³ = x ⇒ x = 0, 1 (x ≥ 0); x³ = 4x ⇒ x = 0, 2. Hai đường thẳng giao nhau tại O.\nBước 2. Trên [0; 1], miền xét nằm giữa y = 4x và y = x; trên [1; 2] nằm giữa y = 4x và y = x³.\nBước 3. S = ∫₀¹ 3x dx + ∫₁² (4x − x³) dx\n= [3x²/2]₀¹ + [2x² − x⁴/4]₁²\n= 3/2 + (8 − 4) − (2 − 1/4) = 3/2 + 9/4 = 15/4."},{"group":"GT-AREA-001","number":11,"page":2,"question":"Tính diện tích hình phẳng giới hạn bởi:\ny = 1/x; y = x; y = x/4; x > 0.","options":{"A":"ln 2","B":"2 ln 2","C":"ln 2 − 3/8","D":"(ln 2)/2"},"answer":"A","type":"choice","id":"GT-AREA-001-3117","originLabel":"Giải tích · Mức độ 2 · ID 3117","level":2,"originalId":3117,"answerSource":"Lời giải biên soạn · PDF trang 2 (đề gốc không có đáp án)","sourceFile":"Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng.pdf","notes":[],"explanation":"Bước 1. 1/x = x ⇒ x² = 1 ⇒ x = 1. 1/x = x/4 ⇒ x² = 4 ⇒ x = 2 (vì x > 0). Hai đường thẳng gặp nhau tại O (điểm biên).\nBước 2. Trên [0; 1], biên trên là x, biên dưới là x/4. Trên [1; 2], biên trên là 1/x, biên dưới là x/4.\nBước 3. S = ∫₀¹ (3x/4) dx + ∫₁² (1/x − x/4) dx\n= [3x²/8]₀¹ + [ln x − x²/8]₁²\n= 3/8 + ln 2 − 4/8 + 1/8 = ln 2."},{"group":"GT-AREA-001","number":12,"page":2,"question":"Tính diện tích hình phẳng giới hạn bởi:\ny = x²/2; y = 1/(x² + 1).","options":{"A":"π/4 − 1/6","B":"π/2 + 1/3","C":"π − 1/3","D":"π/2 − 1/3"},"answer":"D","type":"choice","id":"GT-AREA-001-8417","originLabel":"Giải tích · Mức độ 3 · ID 8417","level":3,"originalId":8417,"answerSource":"Lời giải biên soạn · PDF trang 2 (đề gốc không có đáp án)","sourceFile":"Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng.pdf","notes":[],"explanation":"Bước 1. x²/2 = 1/(x² + 1) ⇔ x⁴ + x² − 2 = 0 ⇔ (x² − 1)(x² + 2) = 0 ⇒ x = ±1.\nBước 2. Hai hàm đều chẵn. Trên [−1; 1], 1/(1 + x²) ≥ x²/2 vì (1 − x²)(x² + 2) ≥ 0.\nBước 3. S = 2∫₀¹ [1/(1 + x²) − x²/2] dx.\nDùng (arctan x)′ = 1/(1 + x²).\nS = 2[arctan x − x³/6]₀¹ = 2(π/4 − 1/6) = π/2 − 1/3."},{"group":"GT-AREA-001","number":13,"page":2,"question":"Tính diện tích hình phẳng giới hạn bởi:\ny = cos x; y = x + 1; y = 0.\nXét miền kín có biên gồm cả ba đường, y ≥ x + 1 và y ≥ 0, −π/2 ≤ x ≤ 0.","options":{"A":"1","B":"1/2","C":"3/2","D":"π/4"},"answer":"B","type":"choice","id":"GT-AREA-001-8418","originLabel":"Giải tích · Mức độ 3 · ID 8418","level":3,"originalId":8418,"answerSource":"Lời giải biên soạn · PDF trang 2 (đề gốc không có đáp án)","sourceFile":"Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng.pdf","notes":["Hệ trong PDF viết y = cos x, không phải bất phương trình miền. Đã làm rõ miền hữu hạn kề O để có một đáp án."],"explanation":"Bước 1. y = x + 1 gặp Ox tại x = −1; cos x = 0 tại x = −π/2 gần O về phía trái. Phương trình cos x = x + 1 có nghiệm x = 0. Đặt f(x) = cos x − x − 1, f′(x) = −sin x − 1 ≤ 0 và chỉ bằng 0 ở các điểm rời rạc, nên f giảm nghiêm ngặt, nghiệm duy nhất.\nBước 2. Trên [−π/2; −1], biên dưới là 0. Trên [−1; 0], biên dưới là x + 1. Biên trên là cos x.\nBước 3. S = ∫₋π/2^0 cos x dx − ∫₋₁⁰ (x + 1) dx\n= [sin x]₋π/2^0 − [x²/2 + x]₋₁⁰\n= 1 − (0 − (1/2 − 1)) = 1/2."},{"group":"GT-AREA-001","number":14,"page":2,"question":"Tính diện tích hình phẳng giới hạn bởi:\nx = a cos t; y = b sin t; 0 ≤ t ≤ 2π; a, b > 0.","options":{"A":"2πab","B":"πab/2","C":"πab","D":"4ab"},"answer":"C","type":"choice","id":"GT-AREA-001-8419","originLabel":"Giải tích · Mức độ 3 · ID 8419","level":3,"originalId":8419,"answerSource":"Lời giải biên soạn · PDF trang 2 (đề gốc không có đáp án)","sourceFile":"Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng.pdf","notes":[],"explanation":"Bước 1. Từ x/a = cos t, y/b = sin t, bình phương rồi cộng: x²/a² + y²/b² = 1. Đường cong là elip, được vẽ đúng một vòng trên [0; 2π].\nBước 2. Công thức diện tích đường kín tham số: S = ½|∫(xy′ − yx′) dt|.\nBước 3. x′ = −a sin t; y′ = b cos t.\nxy′ − yx′ = ab cos²t + ab sin²t = ab.\nBước 4. S = ½∫₀^2π ab dt = ab/2 × 2π = πab."},{"group":"GT-AREA-001","number":15,"page":2,"question":"Tính diện tích miền D:\nx + y ≥ 2; x² + y² ≤ 2x.","options":{"A":"π/4 + 1/2","B":"π/2 − 1","C":"π/4","D":"π/4 − 1/2"},"answer":"D","type":"choice","id":"GT-AREA-001-1038","originLabel":"Giải tích · Mức độ 3 · ID 1038","level":3,"originalId":1038,"answerSource":"Lời giải biên soạn · PDF trang 2 (đề gốc không có đáp án)","sourceFile":"Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng.pdf","notes":[],"explanation":"Bước 1. x² + y² ≤ 2x ⇔ (x − 1)² + y² ≤ 1: hình tròn tâm (1; 0), bán kính 1. Điều kiện còn lại y ≥ 2 − x.\nBước 2. Thế y = 2 − x vào đường tròn: x² + (2 − x)² = 2x ⇔ 2(x − 1)(x − 2) = 0 ⇒ x = 1, 2. Giao điểm (1; 1), (2; 0).\nBước 3. S = ∫₁² [√(1 − (x − 1)²) − (2 − x)] dx.\nĐặt u = x − 1 ⇒ du = dx; x = 1 ⇒ u = 0; x = 2 ⇒ u = 1.\nS = ∫₀¹ √(1 − u²) du − ∫₀¹ (1 − u) du.\nTích phân thứ nhất bằng diện tích 1/4 hình tròn đơn vị: π/4. Tích phân thứ hai = [u − u²/2]₀¹ = 1/2.\nVậy S = π/4 − 1/2."},{"group":"GT-AREA-001","number":16,"page":2,"question":"Tính diện tích hình phẳng giới hạn bởi:\ny² = x² − x⁴.","options":{"A":"4/3","B":"2/3","C":"1/3","D":"8/3"},"answer":"A","type":"choice","id":"GT-AREA-001-1043","originLabel":"Giải tích · Mức độ 3 · ID 1043","level":3,"originalId":1043,"answerSource":"Lời giải biên soạn · PDF trang 2 (đề gốc không có đáp án)","sourceFile":"Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng.pdf","notes":[],"explanation":"Bước 1. y² = x²(1 − x²) ≥ 0 ⇒ −1 ≤ x ≤ 1. Suy ra y = ±|x|√(1 − x²).\nBước 2. Đường cong đối xứng qua cả hai trục; diện tích toàn bộ bằng 4 lần diện tích góc phần tư thứ nhất.\nS = 4∫₀¹ x√(1 − x²) dx.\nBước 3. Đặt u = 1 − x² vì dưới căn có 1 − x² và bên ngoài có x dx. Khi đó du = −2x dx ⇒ x dx = −du/2. Đổi cận x = 0 ⇒ u = 1; x = 1 ⇒ u = 0.\nS = −2∫₁⁰ √u du = 2∫₀¹ u^(1/2) du = 2[(2/3)u^(3/2)]₀¹ = 4/3."},{"group":"GT-AREA-001","number":17,"page":2,"question":"Tính diện tích hình phẳng giới hạn bởi:\nr² = a² cos(2φ). Tính diện tích toàn bộ hai cánh.","options":{"A":"a²/2","B":"πa²","C":"a²","D":"πa²/2"},"answer":"C","type":"choice","id":"GT-AREA-001-1044","originLabel":"Giải tích · Mức độ 3 · ID 1044","level":3,"originalId":1044,"answerSource":"Lời giải biên soạn · PDF trang 2 (đề gốc không có đáp án)","sourceFile":"Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng.pdf","notes":["Đường cong là lemniscate hai cánh, không phải cardioid."],"explanation":"Bước 1. Điều kiện r² ≥ 0 ⇒ cos(2φ) ≥ 0 (a ≠ 0). Cánh phải ứng với −π/2 ≤ 2φ ≤ π/2 ⇒ −π/4 ≤ φ ≤ π/4. Cánh trái đối xứng qua O.\nBước 2. Dùng công thức tọa độ cực S₁ = ½∫r² dφ cho một cánh.\nS₁ = (a²/2)∫₋π/4^π/4 cos(2φ) dφ\n= (a²/4)[sin(2φ)]₋π/4^π/4 = (a²/4)(1 − (−1)) = a²/2.\nBước 3. Diện tích hai cánh S = 2S₁ = a² (a = 0 cho diện tích 0)."},{"group":"GT-AREA-001","number":18,"page":2,"question":"Tính diện tích hình phẳng giới hạn bởi:\nr = a sin(3φ). Tính diện tích toàn bộ hoa thị.","options":{"A":"πa²/12","B":"πa²/4","C":"πa²/2","D":"3πa²/4"},"answer":"B","type":"choice","id":"GT-AREA-001-2505","originLabel":"Giải tích · Mức độ 3 · ID 2505","level":3,"originalId":2505,"answerSource":"Lời giải biên soạn · PDF trang 2 (đề gốc không có đáp án)","sourceFile":"Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng.pdf","notes":[],"explanation":"Bước 1. r = 0 ⇔ sin(3φ) = 0 ⇒ φ = kπ/3 (a ≠ 0). Một cánh được vẽ trong [0; π/3]. Hoa thị có 3 cánh bằng nhau (với hệ số góc 3 lẻ, r(φ + π) = −r(φ) nên điểm Cartesian lặp lại).\nBước 2. S₁ = (a²/2)∫₀^π/3 sin²(3φ) dφ.\nDùng sin²(3φ) = (1 − cos(6φ))/2.\nS₁ = (a²/4)[φ − sin(6φ)/6]₀^π/3 = (a²/4)(π/3) = πa²/12.\nBước 3. S = 3S₁ = πa²/4. Nếu a = 0, công thức vẫn cho 0."},{"group":"GT-AREA-001","number":19,"page":3,"question":"Tính diện tích miền D:\nx − y ≥ 2; x² + y² ≤ 2x.","options":{"A":"π/4 − 1/2","B":"π/4 + 1/2","C":"π/2 − 1","D":"π − 1"},"answer":"A","type":"choice","id":"GT-AREA-001-1039","originLabel":"Giải tích · Mức độ 3 · ID 1039","level":3,"originalId":1039,"answerSource":"Lời giải biên soạn · PDF trang 3 (đề gốc không có đáp án)","sourceFile":"Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng.pdf","notes":[],"explanation":"Bước 1. Hình tròn (x − 1)² + y² ≤ 1; điều kiện y ≤ x − 2.\nBước 2. Giao điểm: x² + (x − 2)² = 2x ⇔ 2(x − 1)(x − 2) = 0 ⇒ x = 1, 2; điểm (1; −1), (2; 0).\nBước 3. Nửa dưới đường tròn: y = −√(1 − (x − 1)²). Do đó S = ∫₁² [x − 2 + √(1 − (x − 1)²)] dx.\nĐặt u = x − 1 ⇒ du = dx, cận 0 đến 1.\nS = [u²/2 − u]₀¹ + ∫₀¹ √(1 − u²) du = −1/2 + π/4.\nVậy S = π/4 − 1/2. Miền này cũng là ảnh đối xứng của câu 15 qua Ox."},{"group":"GT-AREA-001","number":20,"page":3,"question":"Tính diện tích miền trong đường tròn và bên phải parabol:\nx² + y² = 2x; y² = x.","options":{"A":"π/2 − 4/3","B":"π/4 + 2/3","C":"π − 4/3","D":"π/2 + 4/3"},"answer":"D","type":"choice","id":"GT-AREA-001-1042","originLabel":"Giải tích · Mức độ 3 · ID 1042","level":3,"originalId":1042,"answerSource":"Lời giải biên soạn · PDF trang 3 (đề gốc không có đáp án)","sourceFile":"Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng.pdf","notes":["Đề gốc chưa chỉ rõ miền; đã chọn miền bên phải parabol. Tổng hai miền nhỏ bên trái là π/2 − 4/3."],"explanation":"Bước 1. Thế y² = x vào đường tròn: x² + x = 2x ⇒ x(x − 1) = 0 ⇒ giao điểm O(0; 0), (1; 1), (1; −1).\nBước 2. Miền xét thỏa y² ≤ x và y² ≤ 2x − x², 0 ≤ x ≤ 2. Khi 0 ≤ x ≤ 1, x ≤ 2x − x²; khi 1 ≤ x ≤ 2 thì ngược lại. Miền đối xứng qua Ox.\nBước 3. S = 2[∫₀¹ √x dx + ∫₁² √(2x − x²) dx].\nI₁ = [(2/3)x^(3/2)]₀¹ = 2/3.\nI₂ = ∫₁² √(1 − (x − 1)²) dx. Đặt u = x − 1 ⇒ I₂ = ∫₀¹ √(1 − u²) du = π/4.\nVậy S = 2(2/3 + π/4) = 4/3 + π/2."},{"group":"GT-AREA-001","number":21,"page":3,"question":"Tính diện tích miền chung trong đường tròn và bên phải parabol:\nx² + y² = 2x; y² = 2x.","options":{"A":"2π","B":"π/2","C":"π","D":"4/3"},"answer":"C","type":"choice","id":"GT-AREA-001-2492","originLabel":"Giải tích · Mức độ 3 · ID 2492","level":3,"originalId":2492,"answerSource":"Lời giải biên soạn · PDF trang 3 (đề gốc không có đáp án)","sourceFile":"Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng.pdf","notes":["Đề gốc không tạo miền kín mới có biên gồm hai đường. Đã sửa cách hỏi thành diện tích miền chung."],"explanation":"Bước 1. Thế y² = 2x vào phương trình đường tròn: x² + 2x = 2x ⇒ x = 0, y = 0. Hai đường chỉ tiếp xúc ở O.\nBước 2. Với mọi điểm trong hình tròn, x² + y² ≤ 2x ⇒ y² ≤ 2x − x² ≤ 2x, tức điểm đó nằm bên phải parabol x = y²/2.\nBước 3. Miền chung là toàn bộ hình tròn (x − 1)² + y² ≤ 1, bán kính R = 1. S = πR² = π."},{"group":"GT-AREA-001","number":22,"page":3,"question":"Tính diện tích miền giới hạn bởi nhánh phải của parabol và đường cong:\ny = (x + 1)²; x = sin(πy); 0 ≤ y ≤ 1; x ≥ −1 trên parabol.","options":{"A":"2/π + 1/3","B":"2/π + 5/3","C":"2/π − 1/3","D":"1/π + 2/3"},"answer":"A","type":"choice","id":"GT-AREA-001-2500","originLabel":"Giải tích · Mức độ 3 · ID 2500","level":3,"originalId":2500,"answerSource":"Lời giải biên soạn · PDF trang 3 (đề gốc không có đáp án)","sourceFile":"Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng.pdf","notes":["Đề gốc chưa nói rõ nhánh parabol. Nếu chọn nhánh trái và lấy toàn miền đến đường sin thì S = 2/π + 5/3."],"explanation":"Bước 1. Vì cho cận theo y, biểu diễn x theo y: y = (x + 1)² ⇒ x = −1 ± √y. Nhánh phải có x = −1 + √y.\nBước 2. Trên [0; 1], −1 + √y ≤ 0 và sin(πy) ≥ 0. Do đó đường phải là x = sin(πy), đường trái là x = −1 + √y.\nBước 3. S = ∫₀¹ [sin(πy) + 1 − √y] dy\n= [−cos(πy)/π + y − (2/3)y^(3/2)]₀¹\n= (1/π + 1 − 2/3) − (−1/π) = 2/π + 1/3."},{"group":"GT-AREA-001","number":23,"page":3,"question":"Đường cong cực sau có giới hạn miền phẳng có diện tích hữu hạn không?\nr = p/(1 − cos φ), p > 0.","options":{"A":"πp²","B":"Không có diện tích hữu hạn","C":"πp²/2","D":"2p²"},"answer":"B","type":"choice","id":"GT-AREA-001-2506","originLabel":"Giải tích · Mức độ 3 · ID 2506","level":3,"originalId":2506,"answerSource":"Lời giải biên soạn · PDF trang 3 (đề gốc không có đáp án)","sourceFile":"Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng.pdf","notes":["Giữ nguyên biểu thức nguồn; bổ sung p > 0 và phương án không có diện tích hữu hạn."],"explanation":"Bước 1. r(1 − cos φ) = p ⇒ r − r cos φ = p. Dùng x = r cos φ và r = √(x² + y²), được √(x² + y²) = x + p.\nBước 2. Bình phương: x² + y² = x² + 2px + p² ⇒ y² = 2px + p² = 2p(x + p/2). Đây là parabol mở sang phải, không khép kín.\nBước 3. Kiểm tra bằng tích phân suy rộng: ½∫₀^2π p²/(1 − cos φ)² dφ. Khi φ → 0, 1 − cos φ ~ φ²/2, do đó biểu thức dưới tích phân ~ 4p²/φ⁴. Vì ∫₀¹ φ^(−4) dφ phân kỳ, diện tích theo góc toàn vòng cũng không hữu hạn.\nKết luận: cần thêm biên hoặc cận góc để có diện tích hữu hạn."},{"group":"GT-AREA-001","number":24,"page":3,"question":"Tính diện tích hình phẳng giới hạn bởi:\ny² = x² − x⁴.","options":{"A":"2/3","B":"8/3","C":"1/3","D":"4/3"},"answer":"D","type":"choice","id":"GT-AREA-001-2840","originLabel":"Giải tích · Mức độ 3 · ID 2840","level":3,"originalId":2840,"answerSource":"Lời giải biên soạn · PDF trang 3 (đề gốc không có đáp án)","sourceFile":"Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng.pdf","notes":["Trùng nội dung câu 16; giữ nguyên ID nguồn."],"explanation":"Bước 1. y² = x²(1 − x²) ≥ 0 ⇒ −1 ≤ x ≤ 1. Suy ra y = ±|x|√(1 − x²).\nBước 2. Đường cong đối xứng qua cả hai trục; diện tích toàn bộ bằng 4 lần diện tích góc phần tư thứ nhất.\nS = 4∫₀¹ x√(1 − x²) dx.\nBước 3. Đặt u = 1 − x² vì dưới căn có 1 − x² và bên ngoài có x dx. Khi đó du = −2x dx ⇒ x dx = −du/2. Đổi cận x = 0 ⇒ u = 1; x = 1 ⇒ u = 0.\nS = −2∫₁⁰ √u du = 2∫₀¹ u^(1/2) du = 2[(2/3)u^(3/2)]₀¹ = 4/3."},{"group":"GT-AREA-001","number":25,"page":3,"question":"Tính diện tích hình phẳng giới hạn bởi:\nx = 2y − y²; x = y² − 4y.","options":{"A":"9/2","B":"9","C":"18","D":"27"},"answer":"B","type":"choice","id":"GT-AREA-001-3115","originLabel":"Giải tích · Mức độ 3 · ID 3115","level":3,"originalId":3115,"answerSource":"Lời giải biên soạn · PDF trang 3 (đề gốc không có đáp án)","sourceFile":"Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng.pdf","notes":[],"explanation":"Bước 1. Giải 2y − y² = y² − 4y ⇔ 6y − 2y² = 2y(3 − y) = 0 ⇒ y = 0, 3.\nBước 2. Trên [0; 3], hiệu hai hoành độ 2y(3 − y) ≥ 0, nên x = 2y − y² là đường phải, x = y² − 4y là đường trái.\nBước 3. S = ∫₀³ [(2y − y²) − (y² − 4y)] dy = ∫₀³ (6y − 2y²) dy\n= [3y² − (2/3)y³]₀³ = 27 − 18 = 9."},{"group":"GT-AREA-001","number":26,"page":3,"question":"Tính diện tích hình phẳng giới hạn bởi:\nx = a(2 cos t − cos 2t); y = a(2 sin t − sin 2t).\nXét một chu kỳ 0 ≤ t ≤ 2π.","options":{"A":"3πa²","B":"4πa²","C":"6πa²","D":"8πa²"},"answer":"C","type":"choice","id":"GT-AREA-001-2503","originLabel":"Giải tích · Mức độ 4 · ID 2503","level":4,"originalId":2503,"answerSource":"Lời giải biên soạn · PDF trang 3 (đề gốc không có đáp án)","sourceFile":"Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng.pdf","notes":[],"explanation":"Bước 1. Các hàm lượng giác có chu kỳ chung 2π. Với a ≠ 0, đường cong khép kín đi một vòng: trong số phức z/a = 2u − u², u = e^(it); nếu 2u − u² = 2v − v² thì (u − v)(2 − u − v) = 0. Vì |u| = |v| = 1, u + v = 2 chỉ khi u = v = 1, nên không có tự cắt khác.\nBước 2. x′ = a(−2 sin t + 2 sin 2t); y′ = a(2 cos t − 2 cos 2t).\nBước 3. Khai triển:\nxy′ = a²(4 cos²t − 6 cos t cos 2t + 2 cos²2t).\nyx′ = a²(−4 sin²t + 6 sin t sin 2t − 2 sin²2t).\nLấy hiệu và dùng sin²θ + cos²θ = 1; cos t cos 2t + sin t sin 2t = cos(t − 2t) = cos t.\nxy′ − yx′ = a²(4 + 2 − 6 cos t) = 6a²(1 − cos t) ≥ 0.\nBước 4. S = ½|∫₀^2π (xy′ − yx′) dt| = 3a²[t − sin t]₀^2π = 6πa². Trường hợp a = 0 cho diện tích 0."},{"group":"GT-AREA-001","number":27,"page":3,"question":"Tìm b sao cho đường thẳng y = b chia miền giới hạn bởi y = x² và y = 4 thành hai phần có diện tích bằng nhau.","options":{"A":"∛16","B":"2","C":"∛32","D":"∛4"},"answer":"A","type":"choice","id":"GT-AREA-001-3118","originLabel":"Giải tích · Mức độ 4 · ID 3118","level":4,"originalId":3118,"answerSource":"Lời giải biên soạn · PDF trang 3 (đề gốc không có đáp án)","sourceFile":"Ứng dụng tích phân_ Ứng dụng tính diện tích miền phẳng.pdf","notes":[],"explanation":"Bước 1. Tìm giao điểm: x² = 4 ⇒ x = ±2. Tổng diện tích S = 2∫₀² (4 − x²) dx = 2[4x − x³/3]₀² = 2(8 − 8/3) = 32/3.\nBước 2. Vì 0 < b < 4, phần dưới y = b có cận x = ±√b, do x² = b. S₁ = 2∫₀^√b (b − x²) dx = 2[bx − x³/3]₀^√b = 2(b√b − b√b/3) = (4/3)b^(3/2).\nBước 3. Hai phần bằng nhau ⇒ S₁ = S/2 = 16/3 ⇒ (4/3)b^(3/2) = 16/3 ⇒ b^(3/2) = 4. Bình phương: b³ = 16 ⇒ b = ∛16 = 2∛2."}];
+'use strict';
+const byId=id=>document.getElementById(id);
+const $=byId;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const countAnswered=s=>s?s.queue.filter(id=>s.selected[id]!==undefined).length:0;
+const byQ=new Map(BANK.map(q=>[q.id,q]));
+const STORAGE='hust_math_progress_v1';
+const ANSWER_REVISION='hust_math_answers_v1';
+const GROUPS=SOURCES.map(s=>[s.id,s.title,`${s.subject} · ${s.description}`]);
+const labels=Object.fromEntries(GROUPS.map(g=>[g[0],g[1]]));
+const N=20;
+const emptyStore=()=>({records:{},history:[],selectedGroups:GROUPS.map(g=>g[0]),knownSources:GROUPS.map(g=>g[0]),flashRecords:{},practice:null,exam:null,answerTiming:'after20',examQuestionCount:20,examKeyOnly:true,practiceKeyOnly:false,search:''});
+let store=emptyStore(),mode='practice',moveTimer=null;
+function getStorage(){try{let saved=JSON.parse(localStorage.getItem(STORAGE)||'null');if(saved&&typeof saved==='object')return {...emptyStore(),...saved,records:saved.records||{},history:Array.isArray(saved.history)?saved.history:[]};}catch(e){}return emptyStore()}
+function save(){try{localStorage.setItem(STORAGE,JSON.stringify(store));}catch(e){$('saveWarning').hidden=false}}
+function newId(){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)}
+function shuffle(items){let a=[...items];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function keyAvailable(q){
+ return !!(q&&q.answer&&[...q.answer].every(c=>Object.hasOwn(q.options,c)));
+}
+function grade(session){let correct=0,wrong=0,unverified=0,blank=0,marked=0;
+ for(const id of session.queue){const q=byQ.get(id),ans=session.selected[id];if(ans===undefined){blank++;continue}marked++;if(!q||!keyAvailable(q)){unverified++;continue}if(ans===q.answer)correct++;else wrong++}
+ return {correct,wrong,unverified,blank,marked,graded:correct+wrong,total:session.queue.length};
+}
+function validGroups(keys){return [...new Set((Array.isArray(keys)?keys:[]).filter(k=>Object.hasOwn(labels,k)))]}
+function groupsFor(scope){let selected=scope==='all'?GROUPS.map(g=>g[0]):Array.isArray(scope)?validGroups(scope):validGroups([scope]);return BANK.filter(q=>selected.includes(q.group))}
+function filteredQuestions(groupIds){let bank=groupsFor(groupIds);if(store.practiceKeyOnly)bank=bank.filter(keyAvailable);const query=normalize(store.search||'');if(query)bank=bank.filter(q=>normalize(q.question+' '+q.originLabel+' '+Object.values(q.options).join(' ')).includes(query));return bank}
+function recordAttempt(id,answer){const q=byQ.get(id),r=store.records[id]||{attempts:0,wrong:0,mastered:false,reviewed:false};r.attempts=(Number(r.attempts)||0)+1;r.reviewed=true;r.last=answer;
+ if(keyAvailable(q)){if(answer===q.answer)r.mastered=true;else r.wrong=(Number(r.wrong)||0)+1}
+ r.updated=Date.now();store.records[id]=r;
+}
+function setMode(next){mode=next;$('flashArea').classList.toggle('section-hidden',mode!=='flash');if(mode==='flash')renderFlash();$('practiceArea').classList.toggle('section-hidden',mode!=='practice');$('examArea').classList.toggle('section-hidden',mode!=='exam');for(const [id,key] of [['tabPractice','practice'],['tabExam','exam'],['tabFlash','flash']]){$(id).classList.toggle('active',mode===key);$(id).setAttribute('aria-pressed',String(mode===key))}footer();window.scrollTo({top:0,behavior:'smooth'})}
+function stats(){
+ $('brandMeta').textContent=`${GROUPS.length} bộ đề · ${BANK.length} câu · Luyện đề tùy chọn`; $('groupCount').textContent=`${GROUPS.length} bộ đề · ${BANK.length} câu`; $('flashCount').textContent=`${BANK.length} thẻ`; const dup=BANK.length-new Set(BANK.map(q=>q.question.trim().replace(/\s+/g,' '))).size; $('sourceInfo').textContent=`Nguồn: ${SOURCES.length} PDF · ${BANK.length} câu · ${dup} câu trùng dư thừa được giữ theo ID gốc. Đáp án và lời giải tự biên soạn (không phải đáp án chính thức). Các câu thiếu điều kiện được ghi chú.`;
+ const keyed=BANK.filter(q=>q.explanation).length,reviewed=BANK.filter(q=>store.records[q.id]?.reviewed).length,mastered=BANK.filter(q=>store.records[q.id]?.mastered).length;
+ $('stTotal').textContent=BANK.length;
+ $('stKnown').textContent=keyed;
+ $('stReview').textContent=reviewed;
+ $('stExams').textContent=store.history.length;
+ $('overallMeter').style.width=(100*reviewed/BANK.length).toFixed(1)+'%';
+ $('statDescription').textContent=`${mastered} câu đã trả lời đúng · ${BANK.length} bài có flashcard.`;
+}
+function groupPanel(){
+ const picked=validGroups(store.selectedGroups),count=filteredQuestions(picked).length;
+ $('selectedScope').textContent=`Đã chọn ${picked.length}/${GROUPS.length} bộ đề · ${count} câu phù hợp`;
+ $('startPractice').disabled=!count;$('startMistakes').disabled=!count;
+ $('groups').innerHTML=GROUPS.map(g=>{
+  const items=BANK.filter(q=>q.group===g[0]),reviewed=items.filter(q=>store.records[q.id]?.reviewed).length,active=picked.includes(g[0]);
+  return `<button class="lesson" type="button" aria-pressed="${active}" data-group="${g[0]}"><div class="lesson-top"><span class="lesson-title"><span class="selection-check" aria-hidden="true">✓</span>${esc(g[1])}</span><strong>${reviewed}/${items.length}</strong></div><small>${esc(g[2])} · ${items.length} câu có lời giải</small><div class="meter"><div style="width:${items.length?reviewed/items.length*100:0}%"></div></div></button>`
+ }).join('');
+ $('groups').querySelectorAll('[data-group]').forEach(el=>el.onclick=()=>{const id=el.dataset.group,arr=validGroups(store.selectedGroups);store.selectedGroups=arr.includes(id)?arr.filter(g=>g!==id):[...arr,id];save();groupPanel()});
+}
+function tallyLabel(t){return `Đã làm ${t.marked}/${t.total} · Đúng ${t.correct} · Sai ${t.wrong}`} 
+function makePractice(onlyNeeds=false){let pool=filteredQuestions(store.selectedGroups);if(onlyNeeds)pool=pool.filter(q=>keyAvailable(q)?!store.records[q.id]?.mastered:!store.records[q.id]?.reviewed);
+ if(!pool.length)return alert(onlyNeeds?'Không còn câu chưa thuộc/chưa ôn trong phạm vi này.':'Không có câu phù hợp với bộ lọc đã chọn.');
+ if(store.practice&&countAnswered(store.practice)&&grade(store.practice).blank&&!confirm('Thay lượt ôn đang làm bằng lượt mới?'))return;
+ store.practice={queue:pool.map(q=>q.id),selected:{},drafts:{},round:1,page:0,started:Date.now(),scope:[...store.selectedGroups],onlyNeeds};save();renderPractice();footer();$('practiceSession').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function showQuestion(q,index,session,reveal,locked,order){
+ if(q.type==='essay'){
+ const answer=session.selected[q.id],done=answer!==undefined;
+ return `<article class="q-card" id="question-${esc(q.id)}"><div class="q-title"><span class="q-index">Câu ${index+1}</span><span class="chip">${esc(q.originLabel)} · Câu ${esc(q.number)}</span><span class="chip multi-chip">Tự luận · tự đối chiếu</span></div><p class="qtext">${esc(q.question)}</p><textarea class="essay-input" data-essay-input="${esc(q.id)}" ${locked?'disabled':''} placeholder="Tự viết câu trả lời hoặc ghi ý chính…">${esc(session.drafts?.[q.id]??answer??'')}</textarea>${!locked?`<div class="review-action"><button class="btn primary" data-essay-submit="${esc(q.id)}">${done?'Lưu chỉnh sửa':mode==='practice'?'Xác nhận và xem lời giải':'Lưu câu trả lời'}</button></div>`:''}${reveal&&done?`<div class="explain"><strong>Lời giải tham khảo</strong>\n${esc(q.explanation)}</div><div class="source-note">${esc(q.answerSource)} · ${esc(q.sourceFile)}</div>`:''}</article>`;
+ }
+
+ const ans=session.selected[q.id],answered=ans!==undefined,verified=keyAvailable(q),original=Object.keys(q.options);
+ let keys=original;
+ if(Array.isArray(order)&&order.length===original.length&&new Set(order).size===original.length&&order.every(k=>original.includes(k)))keys=order;
+ const isRight=answered&&verified&&ans===q.answer,isWrong=answered&&verified&&ans!==q.answer;
+ let options='';
+ const editableMulti= q.type==='multi' && !locked;
+ const checked= editableMulti ? (session.drafts?.[q.id]??ans??'') : (ans??'');
+ const modeMulti=q.type==='multi';
+ if(modeMulti){
+  options=`<div class="multi-hint">☑ Chọn tất cả phương án đúng${!locked?' rồi nhấn <strong>Xác nhận lựa chọn</strong>':''}.</div><div class="opts">${keys.map((key,i)=>{
+   const isChosen=checked.includes(key),isCorrect=q.answer.includes(key);
+   let cls='';
+   if(reveal&&verified){if(isCorrect)cls='right';else if(isChosen)cls='wrong'}else if(isChosen)cls='selected';
+   return `<button type="button" class="opt ${cls}" data-multi-toggle="${esc(key)}" data-id="${esc(q.id)}" ${locked?'disabled':''} aria-pressed="${isChosen}"><span class="letter">${String.fromCharCode(65+i)}</span><span>${esc(q.options[key])}</span><span class="multi-check" aria-hidden="true">${isChosen?'☑':'☐'}</span></button>`
+  }).join('')}</div>${!locked?`<div class="review-action"><button type="button" class="btn primary" data-multi-confirm="${esc(q.id)}" ${checked?'':'disabled'}>Xác nhận lựa chọn (${checked.length} phương án)</button></div>`:''}`;
+ }else if(q.type==='choice'){
+  options=`<div class="opts">${keys.map((key,i)=>{
+   const isChosen=ans===key;let cls='';
+   if(reveal&&verified){if(key===q.answer)cls='right';else if(isChosen)cls='wrong'}else if(isChosen)cls='selected';
+   return `<button type="button" class="opt ${cls}" data-id="${esc(q.id)}" data-answer="${esc(key)}" ${locked?'disabled':''}><span class="letter">${String.fromCharCode(65+i)}</span><span>${esc(q.options[key])}</span></button>`
+  }).join('')}</div>`;
+ }
+ let feedback='';
+ if(reveal&&answered){
+  if(!verified)feedback='<div class="feedback undecided">Không có khóa đáp án trong PDF.</div>';
+  else{
+   const correctParts=[...q.answer].map(k=>`${String.fromCharCode(65+keys.indexOf(k))}. ${esc(q.options[k])}`);
+   feedback=`<div class="feedback ${isRight?'right':'wrong'}">${isRight?'✓ Chính xác':'✗ Chưa đúng'} · Đáp án:<div class="correct-answer">${correctParts.join('<br>')}</div><div class="source-note">${esc(q.answerSource||'Lời giải tham khảo')}</div></div>`;
+  }
+ }
+ const notes=Array.isArray(q.notes)?q.notes:[];
+ const caution=notes.map(x=>`<div class="caution">⚠ ${esc(x)}</div>`).join('');
+ if(reveal&&answered)feedback+=`<div class="explain"><strong>Giải thích</strong>\n${esc(q.explanation)}</div><div class="source-note">${esc(q.sourceFile)}</div>`;
+ const chips=`<span class="chip">${esc(q.originLabel)} · Câu ${q.number}</span>${modeMulti?'<span class="chip multi-chip">Chọn nhiều</span>':q.format==='tf'?'<span class="chip">Đúng/Sai</span>':'<span class="chip verified">Có lời giải</span>'}${store.records[q.id]?.mastered?'<span class="chip verified">Đã thuộc</span>':''}`;
+ return `<article class="q-card ${reveal&&isRight?'right':reveal&&isWrong?'wrong':''}" id="question-${esc(q.id)}"><div class="q-title"><span class="q-index">Câu ${index+1}</span>${chips}</div><p class="qtext">${esc(q.question)}</p>${options}${feedback}${reveal&&answered?caution:''}</article>`;
+}
+function bindAnswers(container,fn){
+ const session=fn===answerPractice?store.practice:store.exam;
+ container.querySelectorAll('[data-essay-input]').forEach(el=>el.addEventListener('input',()=>{session.drafts??={};session.drafts[el.dataset.essayInput]=el.value;save()}));
+ container.querySelectorAll('[data-essay-submit]').forEach(el=>el.addEventListener('click',()=>{const id=el.dataset.essaySubmit;const input=container.querySelector(`[data-essay-input="${id}"]`);if(!input.value.trim()&&!confirm('Bạn chưa ghi ý chính. Xác nhận tự đối chiếu mà không nhập bài?'))return;fn(id,input.value)}));
+
+ container.querySelectorAll('[data-id][data-answer]').forEach(el=>el.addEventListener('click',()=>fn(el.dataset.id,el.dataset.answer)));
+ container.querySelectorAll('[data-multi-toggle]').forEach(el=>el.addEventListener('click',()=>toggleMulti(el.dataset.id,el.dataset.multiToggle,fn===answerPractice)));
+ container.querySelectorAll('[data-multi-confirm]').forEach(el=>el.addEventListener('click',()=>confirmMulti(el.dataset.multiConfirm,fn===answerPractice)));
+}
+function toggleMulti(id,key,practice){
+ const s=practice?store.practice:store.exam,q=byQ.get(id);
+ if(!s||!q||q.type!=='multi'||(practice&&s.selected[id]!==undefined)||(!practice&&(s.submitted||(s.answerTiming==='immediate'&&s.selected[id]!==undefined))))return;
+ const prev=s.drafts?.[id]??s.selected[id]??'',next=prev.includes(key)?prev.replace(key,''):[...prev,key].sort().join('');
+ if(!s.drafts)s.drafts={};s.drafts[id]=next;
+ // After20: a changed choice is not final until re-confirmed.
+ if(s.selected[id]!==undefined)delete s.selected[id];
+ save();practice?renderPractice():renderExam();
+}
+function confirmMulti(id,practice){
+ const s=practice?store.practice:store.exam,q=byQ.get(id);
+ if(!s||!q||q.type!=='multi')return;
+ const chosen=s.drafts?.[id]??s.selected[id]??'';
+ if(!chosen)return alert('Hãy chọn ít nhất một phương án đúng.');
+ const sorted=[...chosen].sort().join('');
+ if(practice)answerPractice(id,sorted);else answerExam(id,sorted);
+}
+function sessionPage(session,id){let index=session.queue.indexOf(id);if(index>=0)session.page=Math.floor(index/N)}
+function moveNext(session,id,practice){clearTimeout(moveTimer);const ix=session.queue.indexOf(id);if(ix<0)return;let target=null;
+ for(let k=1;k<=session.queue.length;k++){const next=session.queue[(ix+k)%session.queue.length];if(session.selected[next]===undefined){target=next;break}}
+ if(!target)return;
+ moveTimer=setTimeout(()=>{if(practice&&store.practice!==session||!practice&&store.exam!==session||mode!==(practice?'practice':'exam'))return;
+ if(practice){const nextPage=Math.floor(session.queue.indexOf(target)/N);if(session.page!==nextPage){session.page=nextPage;save();renderPractice()}}
+ $('question-'+target)?.scrollIntoView({behavior:'smooth',block:'start'});
+ },630);
+}
+function answerPractice(id,value){const session=store.practice,q=byQ.get(id);if(!session||!q||session.selected[id]!==undefined)return;clearTimeout(moveTimer);session.selected[id]=value;recordAttempt(id,value);save();renderPractice();stats();groupPanel();
+ const known=keyAvailable(q),correct=known&&value===q.answer;if(correct)moveNext(session,id,true);
+}
+function practiceNavPage(p){const s=store.practice;if(!s)return;s.page=Math.max(0,Math.min(Math.ceil(s.queue.length/N)-1,p));save();renderPractice();$('practiceSession').scrollIntoView({behavior:'smooth',block:'start'})}
+function renderPractice(){const el=$('practiceSession'),s=store.practice;if(!s){el.innerHTML='<div class="empty">Chọn ít nhất một bộ đề phía trên rồi bắt đầu ôn.</div>';footer();return}
+ const t=grade(s),pages=Math.ceil(s.queue.length/N),page=Math.min(s.page||0,pages-1),part=s.queue.slice(page*N,(page+1)*N).map(id=>byQ.get(id)).filter(Boolean);
+ let summary=`<section class="panel"><div class="session-top"><div><h3>Đang ôn ${s.queue.length} câu · Vòng ${s.round}</h3><p>${esc(tallyLabel(t))} · Chưa làm ${t.blank}</p></div><span class="tag">Trang ${page+1}/${pages}</span></div><div class="meter" style="margin-top:12px"><div style="width:${100*t.marked/t.total}%"></div></div></section>`;
+ if(t.blank===0)summary+=`<div class="notice ${t.wrong?'gold':'green'}">${t.wrong?'Bạn đã làm hết lượt. Hãy ôn lại câu sai để củng cố.':'Đã hoàn thành toàn bộ lượt ôn.'} ${t.unverified?'Các câu dạng chữ đã được ghi nhận đã ôn và không tự chấm.':''}</div>`;
+ el.innerHTML=summary+part.map((q,i)=>showQuestion(q,page*N+i,s,s.selected[q.id]!==undefined,s.selected[q.id]!==undefined)).join('')+`<div class="panel page-nav"><button id="prevPage" class="btn outline" ${page===0?'disabled':''}>← 20 câu trước</button><span class="muted">Trang ${page+1}/${pages}</span><button id="nextPage" class="btn primary" ${page>=pages-1?'disabled':''}>20 câu tiếp →</button></div>`;
+ bindAnswers(el,answerPractice);$('prevPage').onclick=()=>practiceNavPage(page-1);$('nextPage').onclick=()=>practiceNavPage(page+1);footer();
+}
+function retryWrong(){const s=store.practice;if(!s)return;const t=grade(s);if(t.blank)return alert('Hãy hoàn thành các câu chưa làm trước khi luyện lại câu sai.');const failed=s.queue.filter(id=>{const q=byQ.get(id);return keyAvailable(q)&&s.selected[id]!==q.answer});if(!failed.length)return alert('Không còn câu sai đã xác nhận trong lượt này.');s.queue=failed;s.selected={};s.drafts={};s.round++;s.page=0;save();renderPractice();$('practiceSession').scrollIntoView({behavior:'smooth',block:'start'})}
+function examCandidates(scope){
+ let candidates=groupsFor(scope).filter(q=>q.type==='choice'||q.type==='multi'||(store.examEssay&&q.type==='essay'));
+ if(!store.examKeyOnly)candidates=candidates.filter(q=>q.type!=='multi');
+ return candidates;
+}
+function syncExamCount(){
+ const input=$('examQuestionCount'),available=examCandidates($('examScope').value).length;
+ input.max=String(available);
+ let requested=Number(input.value);
+ if(!Number.isInteger(requested)||requested<1)requested=1;
+ if(requested>available)requested=available;
+ input.value=String(requested);
+ store.examQuestionCount=requested;
+ $('examLimitHint').textContent=`Phạm vi này có ${available} câu. Có thể nhập từ 1 đến ${available} câu. `;
+ save();
+}
+function selectExamPool(scope,requested){
+ const candidates=shuffle(examCandidates(scope)),unique=[],duplicates=[],seen=new Set();
+ for(const q of candidates){
+  const k=q.question.trim().replace(/\s+/g,' ');
+  if(seen.has(k))duplicates.push(q);
+  else{seen.add(k);unique.push(q)}
+ }
+ return unique.concat(duplicates).slice(0,requested);
+}
+function makeExam(){
+ const scope=$('examScope').value,raw=$('examQuestionCount').value.trim(),requested=Number(raw),available=examCandidates(scope).length;
+ if(!raw||!Number.isInteger(requested)||requested<1||requested>available){
+  alert(`Vui lòng nhập một số nguyên từ 1 đến ${available} câu cho phạm vi đã chọn.`);
+  $('examQuestionCount').focus();return;
+ }
+ const pool=selectExamPool(scope,requested);
+ const prior=store.exam;
+ if(prior&&!prior.submitted&&countAnswered(prior)&&!confirm('Bỏ đề thi đang làm để tạo đề mới?'))return;
+ store.examQuestionCount=requested;
+ store.exam={id:newId(),scope,answerTiming:store.answerTiming,queue:pool.map(q=>q.id),selected:{},drafts:{},optionOrder:Object.fromEntries(pool.map(q=>[q.id,shuffle(Object.keys(q.options))])),started:Date.now(),submitted:false};
+ save();renderExam();footer();$('examSession').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function answerExam(id,value){const s=store.exam,q=byQ.get(id);if(!s||!q||s.submitted||!s.queue.includes(id))return;const answered=s.selected[id]!==undefined;if(answered&&s.answerTiming==='immediate')return;clearTimeout(moveTimer);
+ s.selected[id]=value;save();renderExam();
+ if(!answered){const correct=keyAvailable(q)&&value===q.answer;if(s.answerTiming==='after20'||correct)moveNext(s,id,false)}
+}
+function submitExam(){const s=store.exam;if(!s||s.submitted)return;const t=grade(s);if(t.blank)return alert(`Còn ${t.blank} câu chưa trả lời.`);
+ s.submitted=true;s.finished=Date.now();s.result=t;for(const id of s.queue)recordAttempt(id,s.selected[id]);store.history.unshift({id:s.id,time:s.finished,scope:s.scope,answerRevision:ANSWER_REVISION,...t});store.history=store.history.slice(0,100);save();stats();groupPanel();renderExam();renderHistory();$('examSession').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderExam(){const el=$('examSession'),s=store.exam;if(!s){el.innerHTML='<div class="empty">Chọn phạm vi, nhập số câu và nhấn “Tạo đề mới” để bắt đầu.</div>';footer();return}
+ const t=grade(s),immediate=s.answerTiming==='immediate';let intro=`<section class="panel"><div class="session-top"><div><h3>Đề thi thử · ${t.total} câu</h3><p>Đã trả lời ${t.marked}/${t.total} · ${s.scope==='all'?'Toàn bộ ngân hàng':labels[s.scope]||s.scope}</p></div><span class="tag">${s.submitted?'Đã nộp bài':immediate?'Xem đáp án ngay':'Xem đáp án sau khi nộp'}</span></div><div class="meter" style="margin-top:12px"><div style="width:${t.total?100*t.marked/t.total:0}%"></div></div></section>`;
+ if(s.submitted){const pct=t.graded?Math.round(100*t.correct/t.graded):0;intro+=`<section class="summary-box"><div class="tiny muted">Kết quả thi thử trắc nghiệm</div><div class="summary-score ${pct>=70?'pass':''}">${t.correct}/${t.graded} câu đúng · ${t.graded?(10*t.correct/t.graded).toFixed(2):'0.00'}/10</div><div class="legend"><i>✓ Đúng: ${t.correct}</i><i>✗ Sai: ${t.wrong}</i></div><p class="tiny muted">${t.unverified?'':''} Kết quả được lưu trên máy đang dùng.</p></section>`}
+ else if(immediate)intro+='<div class="notice">⚡ Câu đúng tự cuộn sang câu tiếp theo; câu sai dừng để bạn xem lại.</div>';
+ else intro+=`<div class="notice">🔒 Bạn có thể sửa câu trả lời trước khi nộp. Sau khi làm đủ ${t.total} câu, bấm “Nộp bài và xem kết quả”.</div>`;
+ el.innerHTML=intro+s.queue.map((id,i)=>{const q=byQ.get(id),answered=s.selected[id]!==undefined;return showQuestion(q,i,s,s.submitted||(immediate&&answered),s.submitted||(immediate&&answered),s.optionOrder?.[id])}).join('')+(!s.submitted?`<div class="panel row-between"><span class="muted">${t.blank?'Còn '+t.blank+' câu chưa trả lời.':'Đã trả lời đủ '+t.total+' câu.'}</span><button class="btn green" id="submitInside" ${t.blank?'disabled':''}>Nộp bài và xem kết quả</button></div>`:'');
+ bindAnswers(el,answerExam);if($('submitInside'))$('submitInside').onclick=submitExam;footer();
+}
+function renderHistory(){const el=$('examHistory');if(!store.history.length){el.innerHTML='<span class="muted">Chưa có bài thi đã nộp.</span>';return}
+ el.innerHTML=store.history.slice(0,12).map(x=>`<div class="row-between history-line"><span><strong>${x.correct}/${x.graded} đúng</strong> · ${esc(x.scope==='all'?'Toàn bộ ngân hàng':labels[x.scope]||'Đề chọn')} ${x.unverified?'· '+x.unverified+' tự đối chiếu':''}${x.answerRevision!==ANSWER_REVISION?' · Điểm chấm từ phiên bản đáp án cũ':''}</span><span class="tiny muted">${esc(new Date(x.time).toLocaleString('vi-VN'))}</span></div>`).join('');
+}
+function footer(){if(mode==='flash'){$('bottom').hidden=true;return}const s=mode==='practice'?store.practice:store.exam;$('bottom').hidden=!s;if(!s)return;const t=grade(s);
+ $('bottomInfo').textContent=`${mode==='practice'?'Ôn tập':'Luyện đề'} · ${t.marked}/${t.total} câu đã làm`;
+ $('jumpPending').disabled=t.blank===0;$('retryErrors').hidden=!(mode==='practice'&&!t.blank&&t.wrong>0);
+ $('finishSession').textContent=mode==='practice'?'Tổng kết lượt ôn':s.submitted?'Đã nộp':'Nộp bài';$('finishSession').disabled=mode==='exam'&&(s.submitted||t.blank>0);
+ $('restartSession').textContent=mode==='practice'?'Làm lại lượt ôn':'Tạo đề khác';
+}
+function jumpPending(){const s=mode==='practice'?store.practice:store.exam;if(!s)return;const id=s.queue.find(id=>s.selected[id]===undefined);if(!id)return;if(mode==='practice'){sessionPage(s,id);save();renderPractice()}
+ $('question-'+id)?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function roundSummary(){const s=store.practice;if(!s)return;const t=grade(s);alert(`Kết quả lượt ôn:\nĐã làm: ${t.marked}/${t.total}\nĐúng: ${t.correct}\nSai: ${t.wrong}\nCòn chưa làm: ${t.blank}`)}
+function restart(){if(mode==='practice'){if(!store.practice)return;if(!confirm('Làm lại lượt ôn này?'))return;store.practice.selected={};store.practice.drafts={};store.practice.page=0;save();renderPractice();}else makeExam()}
+function saveBackup(){const b={type:'hust-math-backup',version:1,exported:new Date().toISOString(),data:store};const blob=new Blob([JSON.stringify(b,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='HUST_Toan_sao_luu_tien_do.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);$('backupMessage').textContent='✓ Đã tạo bản sao lưu JSON.'}
+async function importBackup(e){const f=e.target.files?.[0];if(!f)return;try{if(f.size>6e6)throw Error('File quá lớn');const obj=JSON.parse(await f.text());if(obj.type!=='hust-math-backup'||!obj.data||!obj.data.records)throw Error('Không đúng định dạng sao lưu Toán HUST');if(!confirm('Nhập và gộp tiến độ từ file JSON này?'))return;
+ for(const [id,r] of Object.entries(obj.data.records)){if(!byQ.has(id)||typeof r!=='object'||!r)continue;const old=store.records[id]||{};store.records[id]={attempts:Math.max(+old.attempts||0,+r.attempts||0),wrong:Math.max(+old.wrong||0,+r.wrong||0),reviewed:!!(old.reviewed||r.reviewed),mastered:!!(old.mastered||r.mastered),last:(+r.updated||0)>(+old.updated||0)?r.last:old.last,updated:Math.max(+old.updated||0,+r.updated||0)}}
+ for(const [id,r] of Object.entries(obj.data.flashRecords||{})){if(byQ.has(id)&&r&&typeof r==='object'&&(+r.updated||0)>(+store.flashRecords?.[id]?.updated||0)){store.flashRecords??={};store.flashRecords[id]=r}}
+ const past=new Map(store.history.filter(x=>x&&x.id).map(x=>[x.id,x]));for(const h of (Array.isArray(obj.data.history)?obj.data.history:[])){if(h&&h.id)past.set(h.id,h)}store.history=[...past.values()].sort((a,b)=>b.time-a.time).slice(0,100);save();renderAll();$('backupMessage').textContent='✓ Đã gộp tiến độ.';
+ }catch(err){alert('Không nhập được bản sao lưu: '+err.message)}finally{e.target.value=''}}
+function renderAll(){stats();groupPanel();renderPractice();renderExam();renderHistory();if(mode==='flash')renderFlash();footer()}
+$('tabPractice').onclick=()=>setMode('practice');$('tabExam').onclick=()=>setMode('exam');
+
+$('selectAllGroups').onclick=()=>{store.selectedGroups=GROUPS.map(g=>g[0]);save();groupPanel()};
+$('clearGroups').onclick=()=>{store.selectedGroups=[];save();groupPanel()};
+$('searchQuestion').oninput=e=>{store.search=e.target.value;save();groupPanel()};
+$('practiceKeyOnly').onchange=e=>{store.practiceKeyOnly=e.target.checked;save();groupPanel()};
+$('examEssay').onchange=e=>{store.examEssay=e.target.checked;syncExamCount()};
+$('examKeyOnly').onchange=e=>{store.examKeyOnly=e.target.checked;syncExamCount()};
+$('examScope').onchange=syncExamCount;
+$('examQuestionCount').onchange=syncExamCount;
+document.querySelectorAll('input[name="answerTiming"]').forEach(el=>el.onchange=e=>{if(e.target.checked){store.answerTiming=e.target.value;save()}});
+$('startPractice').onclick=()=>makePractice(false);$('startMistakes').onclick=()=>makePractice(true);
+$('newExam').onclick=makeExam;
+$('jumpPending').onclick=jumpPending;$('retryErrors').onclick=retryWrong;$('finishSession').onclick=()=>mode==='practice'?roundSummary():submitExam();$('restartSession').onclick=restart;
+$('exportProgress').onclick=saveBackup;$('importProgress').onchange=importBackup;
+window.addEventListener('storage',e=>{if(e.key===STORAGE){store=getStorage();renderAll()}});
+for(const g of GROUPS){$('examScope').add(new Option(`${g[1]} · ${g[2]}`,g[0]))}
+store=getStorage();{const prior=Array.isArray(store.knownSources)?store.knownSources:[];const allPrior=prior.length>0&&prior.every(id=>store.selectedGroups?.includes(id));store.selectedGroups=allPrior?GROUPS.map(g=>g[0]):validGroups(store.selectedGroups);store.knownSources=GROUPS.map(g=>g[0]);}$('practiceKeyOnly').checked=!!store.practiceKeyOnly;$('examKeyOnly').checked=store.examKeyOnly!==false;$('examEssay').checked=!!store.examEssay;$('searchQuestion').value=store.search||'';$('examQuestionCount').value=String(store.examQuestionCount||20);syncExamCount();
+document.querySelector(`input[name="answerTiming"][value="${store.answerTiming==='immediate'?'immediate':'after20'}"]`).checked=true;
+function validSession(s){return s&&typeof s==='object'&&Array.isArray(s.queue)&&s.queue.length&&s.queue.every(id=>byQ.has(id))&&s.selected&&typeof s.selected==='object'}
+if(!validSession(store.practice))store.practice=null;if(!validSession(store.exam))store.exam=null;
+if(store.answerRevision!==ANSWER_REVISION){
+ for(const [id,r] of Object.entries(store.records||{})){
+   const q=byQ.get(id);if(!r||!q)continue;
+   if(keyAvailable(q))r.mastered=!!(r.reviewed&&r.last===q.answer);
+   else r.mastered=false;
+ }
+ store.answerRevision=ANSWER_REVISION;save();
+}
+
+let flashQueue=[],flashIndex=0,flashRevealed=false;
+function flashItems(){return BANK.filter(q=>validGroups(store.selectedGroups).includes(q.group))}
+function startFlash(which){const all=flashItems();let qs=which==='due'?all.filter(q=>store.flashRecords?.[q.id]?.level!=='known'):which==='shuffle'?shuffle(all):all;flashQueue=qs.map(q=>q.id);flashIndex=0;flashRevealed=false;renderFlash()}
+function flashNavigate(delta){if(!flashQueue.length)return;flashIndex=(flashIndex+delta+flashQueue.length)%flashQueue.length;flashRevealed=false;renderFlash()}
+function flashRate(level){const q=byQ.get(flashQueue[flashIndex]);if(!q||!flashRevealed)return;store.flashRecords??={};const old=store.flashRecords[q.id]||{};store.flashRecords[q.id]={level,attempts:(old.attempts||0)+1,updated:Date.now()};save();stats();groupPanel();flashNavigate(1)}
+function renderFlash(){const all=flashItems(),known=all.filter(q=>store.flashRecords?.[q.id]?.level==='known').length,reviewed=all.filter(q=>store.flashRecords?.[q.id]).length;$('flashStats').textContent=`Đã đánh giá ${reviewed}/${all.length} · Đã thuộc ${known}/${all.length} · Cần ôn lại ${all.length-known}`;$('flashDue').disabled=known===all.length;const el=$('flashSession');if(!flashQueue.length){el.innerHTML='<div class="panel empty">Chọn “Ôn tất cả” hoặc “Ôn thẻ chưa thuộc” để bắt đầu.</div>';return}const q=byQ.get(flashQueue[flashIndex]);const level=store.flashRecords?.[q.id]?.level;const status=level==='known'?'Đã thuộc':level==='hard'?'Còn khó':level==='again'?'Chưa nhớ':'Chưa đánh giá';el.innerHTML=`<section class="panel flash-card"><div class="row-between"><span class="tag">Thẻ ${flashIndex+1}/${flashQueue.length} · ${esc(q.originLabel)} · Câu ${esc(q.number)}</span><span class="tag">${status}</span></div><div class="meter" style="margin-top:12px"><div style="width:${100*(flashIndex+1)/flashQueue.length}%"></div></div><div class="flash-front"><div class="tiny muted">MẶT TRƯỚC · TỰ GIẢI BÀI TOÁN</div><div class="flash-question">${esc(q.question)}</div></div>${flashRevealed?`<div class="flash-back"><div class="tiny muted">MẶT SAU · LỜI GIẢI THAM KHẢO</div><div class="flash-answer">${esc(q.explanation)}</div><div class="source-note">${esc(q.answerSource)} · ${esc(q.sourceFile)}</div></div><div class="flash-actions"><button id="flashAgain" class="btn danger">Chưa nhớ</button><button id="flashHard" class="btn outline">Còn khó</button><button id="flashKnown" class="btn green">Đã thuộc</button></div><button id="flashFlip" class="btn small" style="margin-top:12px">Ẩn lời giải</button>`:`<button class="btn primary" id="flashFlip" style="width:100%">Lật thẻ · Xem lời giải</button>`}<div class="flash-nav"><button id="flashPrev" class="btn outline">← Trước</button><span class="muted tiny">${flashIndex+1}/${flashQueue.length}</span><button id="flashNext" class="btn outline">Tiếp →</button></div></section>`;$('flashFlip').onclick=()=>{flashRevealed=!flashRevealed;renderFlash()};$('flashPrev').onclick=()=>flashNavigate(-1);$('flashNext').onclick=()=>flashNavigate(1);if(flashRevealed){$('flashAgain').onclick=()=>flashRate('again');$('flashHard').onclick=()=>flashRate('hard');$('flashKnown').onclick=()=>flashRate('known')}}
+$('tabFlash').onclick=()=>{setMode('flash');startFlash('all')};$('flashAll').onclick=()=>startFlash('all');$('flashDue').onclick=()=>startFlash('due');$('flashShuffle').onclick=()=>startFlash('shuffle');
+
+renderAll();
+
+</script>
+</body>
+</html>
