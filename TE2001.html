@@ -1,0 +1,1247 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ôn tập TE2001 HUST – Phần I: Các nguồn động lực trên ô tô. Câu 1 trắc nghiệm đơn kèm Hình 1 ở mỗi câu; Câu 2 trắc nghiệm chọn nhiều đáp án. Chạy offline.">
+<meta name="theme-color" content="#2859db">
+<title>Ôn tập TE2001 HUST | Phần I – Các nguồn động lực trên ô tô</title>
+<style>
+/* Chọn nhiều phần: thẻ có dấu tick, trạng thái được lưu trên thiết bị. */
+.lesson[aria-pressed="true"]{background:#f1f6ff;border-color:#2859db;box-shadow:0 0 0 2px #dbe6ff}
+.lesson .selection-check{border:2px solid #b7c5d9;color:transparent;border-radius:7px;width:21px;height:21px;display:inline-grid;place-items:center;flex:0 0 21px;font-weight:900;font-size:13px}
+.lesson[aria-pressed="true"] .selection-check{border-color:#2859db;background:#2859db;color:#fff}
+.lesson .lesson-title{display:flex;align-items:center;gap:9px}
+.lesson-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.selected-scope{font-weight:800;color:#244a9f;background:#eef3ff;padding:8px 12px;border-radius:10px}
+.answer-timing{padding:0;margin:17px 0;border:0;min-width:0}
+.answer-timing legend{font-weight:850;margin-bottom:8px}
+.answer-timing-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.answer-timing label{border:1px solid var(--stroke);border-radius:12px;display:flex;gap:10px;align-items:flex-start;padding:13px;cursor:pointer;background:#fff}
+.answer-timing label:has(input:checked){border-color:var(--blue);background:#f1f6ff;box-shadow:0 0 0 1px #bed0fd}
+.answer-timing input{accent-color:var(--blue);margin-top:5px;flex-shrink:0}
+.answer-timing strong{display:block;line-height:1.3}
+.answer-timing small{display:block;color:var(--sub);font-size:12px;margin-top:4px}
+
+:root{--bg:#f4f7fc;--card:#fff;--ink:#1c2942;--sub:#66768c;--stroke:#e0e7f1;--blue:#2859db;--pale:#edf3ff;--green:#0a854e;--greenbg:#e8f8ef;--red:#bc3434;--redbg:#fff0f0;--gold:#94631a;--goldbg:#fff8e8;--shadow:0 10px 35px rgba(25,50,95,.055)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #9bb9ff;outline-offset:2px}a{color:var(--blue)}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--stroke);backdrop-filter:blur(10px)}.head{max-width:1050px;margin:auto;padding:12px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between}.brand{display:flex;gap:11px;align-items:center}.brand-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:var(--blue);color:white;font-size:21px;font-weight:900;letter-spacing:-.5px}.brand h1{font-size:19px;line-height:1.2;margin:0}.brand small{color:var(--sub);display:block;font-size:12px}.user-info{display:flex;flex-wrap:wrap;align-items:center;justify-content:end;gap:9px}.local-pill{padding:6px 11px;border-radius:20px;background:#e9f8ef;color:#117547;font-size:13px;font-weight:800}.layout{max-width:1050px;margin:24px auto 130px;padding:0 20px}.panel{background:var(--card);border:1px solid var(--stroke);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}.hero{background:linear-gradient(115deg,#2451c6 0%,#356bdd 68%,#507bec 100%);color:white;border:0;overflow:hidden}.hero h2{font-size:25px;line-height:1.2;margin:0 0 7px}.hero p{margin:0;color:#e9efff}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-top:18px}.hero-stat{border:1px solid rgba(255,255,255,.23);background:rgba(255,255,255,.12);border-radius:13px;padding:12px}.hero-stat strong{font-size:22px;display:block;line-height:1.2}.hero-stat small{color:#eff3ff}.meter{height:8px;background:#e5ebf6;border-radius:100px;overflow:hidden}.meter>div{height:100%;width:0;background:var(--blue);transition:width .2s}.hero .meter{background:rgba(255,255,255,.25);margin-top:17px}.hero .meter>div{background:#fff}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab{border:1px solid var(--stroke);border-radius:12px;background:white;color:#53647c;font-weight:800;padding:11px 17px}.tab.active{color:white;background:var(--blue);border-color:var(--blue)}.section-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.section-head h2{font-size:19px;margin:0}.muted{color:var(--sub)}.tiny{font-size:12px}.control-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.select{background:white;border:1px solid #cad5e7;color:var(--ink);border-radius:11px;padding:10px 12px;max-width:100%;min-width:240px}.btn{border:0;background:#edf1f7;color:#2c3c54;font-weight:800;padding:10px 16px;border-radius:11px;transition:background .15s,border-color .15s}.btn.primary{background:var(--blue);color:#fff}.btn.green{background:var(--green);color:#fff}.btn.outline{border:1px solid #bfcbe0;background:white;color:#2449a8}.btn.small{font-size:12px;padding:7px 11px}.btn.danger{background:#fff0f0;color:var(--red)}.lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:16px 0}.lesson{border:1px solid var(--stroke);padding:15px;border-radius:13px;background:#fff;text-align:left;min-height:112px}.lesson:hover{border-color:#9fbcfa;background:#f9fbff}.lesson-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.lesson-title{font-weight:800}.lesson small{color:var(--sub);display:block;margin-top:6px;min-height:36px}.lesson .meter{margin-top:11px;height:6px}.notice{border:1px solid #d8e4ff;background:#f5f8ff;color:#35568e;padding:12px 14px;border-radius:12px;margin:12px 0}.notice.gold{border-color:#f0d8a7;background:var(--goldbg);color:#875d20}.notice.green{border-color:#9dd7b9;background:var(--greenbg);color:#12683f}.row-between{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}.q-card{border:1px solid var(--stroke);background:#fff;border-radius:17px;padding:20px;margin:13px 0;scroll-margin-top:102px;box-shadow:var(--shadow)}.q-card.right{border-color:#8dd8ae;background:linear-gradient(to bottom,#fff 45%,#f4fff7)}.q-card.wrong{border-color:#eeb2b2;background:linear-gradient(to bottom,#fff 45%,#fff7f7)}.q-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}.q-index{color:var(--blue);font-weight:900}.chip{border-radius:40px;background:var(--pale);color:#315bb2;font-size:12px;font-weight:800;padding:3px 9px}.chip.verified{color:#0a854e;background:#e8f8ef}.chip.multi-chip{color:#6f3bb8;background:#f3ecff;border:1px solid #decfff}.chip.single-chip{color:#2155b8;background:#ebf2ff;border:1px solid #cde0ff}.qtext{font-size:16.5px;font-weight:780;line-height:1.6;margin:0 0 13px;white-space:pre-wrap}.opts{display:grid;gap:9px}.opt{width:100%;text-align:left;border:1px solid #dbe2ec;background:#fff;border-radius:11px;padding:12px;display:flex;gap:11px;color:var(--ink);align-items:flex-start;transition:border-color .15s,background .15s}.opt:hover:not(:disabled){border-color:#9db9ed;background:#f8faff}.opt .letter{display:grid;place-items:center;flex:0 0 26px;width:26px;height:26px;border-radius:8px;background:#edf2ff;color:var(--blue);font-weight:900;font-size:13px}.opt.multi-opt .check-box{display:grid;place-items:center;flex:0 0 22px;width:22px;height:22px;margin-top:2px;border-radius:6px;border:2px solid #b5c3d8;background:#fff;color:transparent;font-weight:900;font-size:13px}.opt.multi-opt.selected .check-box{border-color:var(--blue);background:var(--blue);color:#fff}.opt.multi-opt.right .check-box{border-color:var(--green);background:var(--green);color:#fff}.opt.multi-opt.wrong .check-box{border-color:var(--red);background:var(--red);color:#fff}.opt.multi-opt.missed .check-box{border-color:#c88318;background:#fff4d8;color:#9b6209}.opt.selected{border-color:#789bfa;background:#edf3ff}.opt.right{border-color:#74c899;background:var(--greenbg)}.opt.right .letter{color:var(--green);background:#d2f2df}.opt.wrong{border-color:#df9a9a;background:var(--redbg)}.opt.wrong .letter{color:var(--red);background:#fbd8d8}.opt.missed{border-color:#e5b864;border-style:dashed;background:var(--goldbg)}.opt.missed .letter{color:var(--gold);background:#fae5b8}.opt-badge{margin-left:auto;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap;align-self:center}.opt-badge.miss{background:#fde7b5;color:#8a5508}.opt-badge.ok{background:#d1f3df;color:#0a7444}.opt-badge.bad{background:#fbd6d6;color:#a82424}.multi-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:11px;padding-top:10px;border-top:1px dashed var(--stroke)}.multi-hint{font-size:13px;color:var(--sub)}.feedback{margin-top:12px;padding:12px 14px;border-radius:11px;font-weight:700;line-height:1.55}.feedback.right{color:var(--green);background:var(--greenbg)}.feedback.wrong{color:var(--red);background:var(--redbg)}.explain-box{margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);font-weight:500;color:var(--ink);font-size:14px}.source-note{font-size:12px;color:#637487;margin-top:6px;font-weight:500}.session-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.session-top h3{margin:0;font-size:18px}.session-top p{margin:3px 0 0;color:var(--sub)}.stickbar{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);border-top:1px solid var(--stroke);z-index:15;backdrop-filter:blur(9px)}.stick-inner{max-width:1050px;margin:auto;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.stick-inner b{font-size:13px}.stick-actions{display:flex;gap:8px;flex-wrap:wrap}.section-hidden{display:none!important}.summary-box{padding:18px;border-radius:14px;background:#f3f7ff;border:1px solid #d8e5ff;margin-bottom:16px}.summary-score{font-weight:900;font-size:34px;color:var(--blue)}.summary-score.pass{color:var(--green)}.legend{display:flex;flex-wrap:wrap;gap:12px;color:var(--sub);font-size:12px}.legend i{font-style:normal}.settings summary{font-weight:850;cursor:pointer}.settings p{margin:9px 0;color:var(--sub)}.settings-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.tag{font-size:12px;border-radius:8px;background:#edf5ff;color:#3a639b;padding:3px 8px;font-weight:700}.empty{text-align:center;padding:30px;color:var(--sub)}.page-nav{display:flex;align-items:center;justify-content:space-between;gap:12px}.page-nav .btn{min-width:134px}.history-line{border-top:1px solid var(--stroke);padding:10px 0;gap:12px}.filter-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:15px 0}.search-input{flex:1;min-width:220px;border:1px solid var(--stroke);padding:11px 12px;border-radius:11px;background:#fff;color:var(--ink);outline:none}.search-input:focus{border-color:#2859db;box-shadow:0 0 0 3px #dce7ff}.flagtext{padding:12px 15px;border:1px solid #d8e4ff;background:#f6f9ff;border-radius:12px;color:#28467a;margin-bottom:18px;font-size:13.5px}#saveWarning{margin:8px 0;color:#9b451e}
+.priority-mini{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:850;line-height:1.35;white-space:nowrap;padding:3px 8px;border-radius:999px;color:#6f3bb8;background:#f3ecff;border:1px solid #decfff}
+.priority-mini.fig{color:#2155b8;background:#ebf2ff;border-color:#cde0ff}
+.priority-top{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+
+/* Khung Hình 1 lặp lại trên từng câu hỏi của Câu 1 */
+.q-figure{margin:0 0 15px;padding:14px 12px 10px;border:1px solid #dbe4f2;border-radius:14px;background:#fcfdff;display:flex;flex-direction:column;align-items:center}
+.q-figure svg{width:100%;max-width:340px;height:auto;display:block}
+.q-figure figcaption{margin-top:6px;font-size:13px;font-style:italic;color:#4a5c75;font-weight:600}
+
+@media(max-width:690px){.head,.layout,.stick-inner{padding-left:12px;padding-right:12px}.head{align-items:flex-start}.brand h1{font-size:17px}.brand small{font-size:11px}.brand-icon{width:36px;height:36px;font-size:17px}.user-info{max-width:50%}.layout{margin-top:12px}.panel{padding:16px;border-radius:14px}.hero h2{font-size:21px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.lesson-grid,.answer-timing-options{grid-template-columns:1fr}.lesson small{min-height:auto}.q-card{padding:16px}.stick-inner{align-items:stretch}.stick-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.stick-actions .btn{font-size:12px;padding:9px 6px}.select{width:100%;min-width:0}.control-line,.lesson-actions{width:100%}.control-line .btn,.lesson-actions .btn{flex:1}.tabs{display:grid;grid-template-columns:1fr 1fr}.tab{padding:10px 8px}.hero-stat strong{font-size:19px}.page-nav{flex-wrap:wrap}.page-nav .btn{flex:1}.page-nav .muted{order:-1;width:100%;text-align:center}.opt{flex-wrap:wrap}.opt-badge{margin-left:37px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head">
+    <div class="brand">
+      <span class="brand-icon">TE</span>
+      <div>
+        <h1>TE2001 <span style="color:var(--blue)">HUST</span></h1>
+        <small>Phần I: Các nguồn động lực trên ô tô · 24 câu trắc nghiệm</small>
+      </div>
+    </div>
+    <div class="user-info">
+      <span class="local-pill" title="Trang chạy độc lập, không gửi dữ liệu ra máy chủ">✓ Dùng offline</span>
+    </div>
+  </div>
+</header>
+
+<main class="layout" id="app">
+  <section class="panel hero">
+    <h2>Ôn tập Kỹ thuật Ô tô – TE2001 (Phần I)</h2>
+    <p>Chuyển hóa trọn vẹn Câu 1 (16 câu trắc nghiệm 1 đáp án, <strong>lặp lại Hình 1 ở từng câu</strong>) và Câu 2 (8 câu <strong>trắc nghiệm chọn nhiều đáp án</strong>) theo đúng tài liệu gốc TE2001.</p>
+    <div class="stats">
+      <div class="hero-stat"><strong id="stTotal">24</strong><small>Tổng số câu hỏi</small></div>
+      <div class="hero-stat"><strong id="stMastered">0</strong><small>Đã làm đúng</small></div>
+      <div class="hero-stat"><strong id="stReview">0</strong><small>Đã ôn qua</small></div>
+      <div class="hero-stat"><strong id="stExams">0</strong><small>Đề đã nộp</small></div>
+    </div>
+    <div class="meter"><div id="overallMeter"></div></div>
+    <p id="statDescription" class="tiny" style="margin-top:11px;color:#e6edff"></p>
+  </section>
+
+  <div class="flagtext">
+    <strong>Cấu trúc bộ câu hỏi TE2001 – Phần I:</strong>
+    <strong>Câu 1 (16 câu trắc nghiệm 1 đáp án)</strong> gồm 7 câu chú dẫn chi tiết 1–7 và 9 câu nhiệm vụ từng chi tiết, <em>mỗi câu đều hiển thị lại Hình 1</em> để đối chiếu trực tiếp.
+    <strong>Câu 2 (8 câu trắc nghiệm chọn nhiều đáp án)</strong> bao quát 5 nhóm nguồn động lực thân thiện môi trường (BEV, HEV/PHEV, FCEV, nhiên liệu sạch/tái tạo, SEV) và 4 nhận định xu hướng phát triển — chỉ tính đúng khi chọn đủ và đúng tất cả phương án.
+  </div>
+
+  <nav class="tabs" aria-label="Chế độ học">
+    <button class="tab active" id="tabPractice" aria-pressed="true" type="button">📚 Ôn tập theo phần</button>
+    <button class="tab" id="tabExam" aria-pressed="false" type="button">📝 Luyện đề ngẫu nhiên</button>
+  </nav>
+
+  <section id="practiceArea">
+    <section class="panel">
+      <div class="section-head">
+        <h2>Chọn phần để ôn</h2>
+        <span class="tag">2 phần · 24 câu</span>
+      </div>
+      <p class="muted" style="margin-top:0">Chọn một hoặc cả hai phần. Câu 1 chọn 1 đáp án (tự chấm ngay), Câu 2 tích chọn nhiều đáp án rồi nhấn <strong>“Kiểm tra đáp án”</strong>.</p>
+      <div class="lesson-actions">
+        <button id="selectC1" class="btn small outline" type="button">🖼️ Chỉ chọn Câu 1</button>
+        <button id="selectC2" class="btn small outline" type="button">☑️ Chỉ chọn Câu 2</button>
+        <button id="selectAllGroups" class="btn small outline" type="button">Chọn cả 2 phần</button>
+        <button id="clearGroups" class="btn small" type="button">Bỏ chọn</button>
+        <span id="selectedScope" class="selected-scope" aria-live="polite">—</span>
+      </div>
+      <div id="groups" class="lesson-grid"></div>
+      <div class="filter-row">
+        <input id="searchQuestion" class="search-input" type="search" placeholder="Tìm câu hỏi theo từ khóa, ví dụ: trục khuỷu, xéc măng, FCEV, LCA...">
+      </div>
+      <div class="control-line">
+        <button id="startPractice" class="btn primary" type="button">Bắt đầu ôn tập</button>
+        <button id="startMistakes" class="btn outline" type="button">Ôn câu chưa thuộc</button>
+      </div>
+      <p class="tiny muted" style="margin-top:12px">Mỗi trang ôn tập hiển thị tối đa 20 câu. Mỗi câu thuộc Câu 1 đều tự động hiển thị kèm Hình 1.</p>
+    </section>
+    <div id="practiceSession"></div>
+  </section>
+
+  <section id="examArea" class="section-hidden">
+    <section class="panel">
+      <div class="section-head">
+        <h2>Thi thử ngẫu nhiên</h2>
+        <span class="tag">Trộn câu &amp; đảo phương án</span>
+      </div>
+      <p class="muted" style="margin-top:0">Tạo đề ngẫu nhiên tối đa 20 câu (tự lấy đủ toàn bộ câu nếu chọn riêng 1 phần ít hơn 20 câu) và đảo thứ tự phương án. Câu chọn nhiều đáp án yêu cầu chọn đúng toàn bộ các ý đúng.</p>
+      <fieldset class="answer-timing">
+        <legend>Thời điểm xem đáp án</legend>
+        <div class="answer-timing-options">
+          <label>
+            <input name="answerTiming" type="radio" value="immediate">
+            <span><strong>⚡ Xem đáp án ngay</strong><small>Câu 1 đáp án tự chấm khi bấm; câu nhiều đáp án bấm “Kiểm tra đáp án”. Câu đúng tự cuộn, câu sai dừng lại.</small></span>
+          </label>
+          <label>
+            <input name="answerTiming" type="radio" value="after20" checked>
+            <span><strong>🔒 Làm hết đề rồi xem</strong><small>Có thể sửa lựa chọn (kể cả câu chọn nhiều đáp án) trước khi nộp bài.</small></span>
+          </label>
+        </div>
+      </fieldset>
+      <div class="control-line">
+        <select id="examScope" class="select" aria-label="Phạm vi câu thi">
+          <option value="all">Toàn bộ 2 phần (20 câu ngẫu nhiên)</option>
+        </select>
+        <button id="newExam" class="btn primary" type="button">Tạo đề mới</button>
+      </div>
+    </section>
+    <div id="examSession"></div>
+    <section class="panel">
+      <div class="section-head">
+        <h2>Lịch sử luyện đề</h2>
+        <span class="tag">Lưu trên thiết bị</span>
+      </div>
+      <div id="examHistory"></div>
+    </section>
+  </section>
+
+  <section class="panel settings">
+    <details>
+      <summary>⚙️ Sao lưu / khôi phục tiến độ (không cần tài khoản)</summary>
+      <p>Trang là một file HTML duy nhất, có thể mở trên máy tính hoặc điện thoại không cần Internet. Tiến độ được lưu cục bộ trong trình duyệt; bạn có thể xuất/nhập file JSON để chuyển máy.</p>
+      <div class="settings-actions">
+        <button id="exportProgress" type="button" class="btn small primary">Xuất tiến độ JSON</button>
+        <label for="importProgress" class="btn small outline" style="cursor:pointer">Nhập tiến độ JSON</label>
+        <input id="importProgress" type="file" accept="application/json,.json" hidden>
+        <button id="resetProgress" type="button" class="btn small danger">Xóa toàn bộ tiến độ</button>
+      </div>
+      <div id="backupMessage" class="tiny muted" style="margin-top:10px" role="status"></div>
+      <p id="saveWarning" hidden>Trình duyệt không cho phép lưu tự động. Hãy thử mở file HTML bằng trình duyệt khác.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="stickbar" id="bottom" hidden>
+  <div class="stick-inner">
+    <b id="bottomInfo">Chưa có lượt ôn</b>
+    <div class="stick-actions">
+      <button class="btn outline" id="jumpPending" type="button">Đến câu chưa làm</button>
+      <button class="btn" id="restartSession" type="button">Làm lại / Đề mới</button>
+      <button class="btn primary" id="finishSession" type="button">Tổng kết</button>
+      <button class="btn green" id="retryErrors" type="button" hidden>Luyện lại câu sai</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+'use strict';
+
+/* Hình 1 vector vẽ chuẩn theo sơ đồ cơ cấu trục khuỷu – thanh truyền trong đề TE2001 (1–7) */
+function renderFigure1(uid='fig'){
+  const mId='arr-'+String(uid).replace(/[^a-zA-Z0-9_-]/g,'');
+  return `<figure class="q-figure">
+<svg viewBox="0 0 360 358" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hình 1: Cơ cấu trục khuỷu thanh truyền với các chi tiết đánh số từ 1 đến 7">
+  <defs>
+    <marker id="${mId}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1 L7 4 L0 7 z" fill="#1c2942"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#1c2942" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- ===== CHI TIẾT 4: XÉC MĂNG (3 vòng phía trên) ===== -->
+    <g stroke-width="1.6">
+      <!-- Vòng 1 (xéc măng khí trên) -->
+      <ellipse cx="165" cy="25" rx="25" ry="6.8" fill="#fff"/>
+      <ellipse cx="165" cy="25" rx="20.5" ry="4.4" stroke-width="1.15"/>
+      <line x1="143" y1="28.2" x2="147" y2="26.8" stroke="#fff" stroke-width="2.5"/>
+      <!-- Vòng 2 (xéc măng khí thứ hai) -->
+      <ellipse cx="165" cy="35.5" rx="25" ry="6.8" fill="#fff"/>
+      <ellipse cx="165" cy="35.5" rx="20.5" ry="4.4" stroke-width="1.15"/>
+      <line x1="183" y1="38.5" x2="187" y2="37.1" stroke="#fff" stroke-width="2.5"/>
+      <!-- Vòng 3 (xéc măng dầu dưới) -->
+      <ellipse cx="165" cy="46.5" rx="25" ry="6.8" fill="#fff"/>
+      <ellipse cx="165" cy="46.5" rx="20.5" ry="4.4" stroke-width="1.15"/>
+      <!-- Rãnh thoát dầu trên xéc măng dầu -->
+      <line x1="152" y1="51.8" x2="157" y2="52.4" stroke-width="1.2"/>
+      <line x1="163" y1="52.8" x2="169" y2="52.8" stroke-width="1.2"/>
+      <line x1="175" y1="52.1" x2="180" y2="51.2" stroke-width="1.2"/>
+    </g>
+
+    <!-- ===== CHI TIẾT 5: PÍT-TÔNG ===== -->
+    <g stroke-width="1.65">
+      <!-- Thân trụ pít-tông -->
+      <path d="M 139 67 L 139 109 C 139 116 151 120 165 120 C 179 120 191 116 191 109 L 191 67 Z" fill="#fff"/>
+      <!-- Đỉnh pít-tông -->
+      <ellipse cx="165" cy="67" rx="26" ry="7.2" fill="#f7f9fd"/>
+      <ellipse cx="165" cy="67" rx="18" ry="4.2" stroke-width="1.1"/>
+      <!-- 3 rãnh lắp xéc măng -->
+      <path d="M 139 74 C 148 79.5 182 79.5 191 74" stroke-width="1.2"/>
+      <path d="M 139 79.5 C 148 85 182 85 191 79.5" stroke-width="1.2"/>
+      <path d="M 139 85 C 148 90.5 182 90.5 191 85" stroke-width="1.2"/>
+      <!-- Mép váy dưới -->
+      <path d="M 143 113.5 C 151 110.5 179 110.5 187 113.5" stroke-width="1.15"/>
+      <!-- Lỗ bệ chốt pít-tông mặt trước-trái -->
+      <ellipse cx="151" cy="99" rx="6.2" ry="8" fill="#eef2f8" stroke-width="1.45"/>
+      <ellipse cx="151" cy="99" rx="3.8" ry="5.1" fill="#fff" stroke-width="1.1"/>
+    </g>
+
+    <!-- ===== CHI TIẾT 3: CHỐT PÍT-TÔNG ===== -->
+    <g stroke-width="1.6">
+      <path d="M 101 110 L 128 97 C 132 95.5 136 98.5 137 102.5 C 138 106.5 136 110 133 111.5 L 106 124.5 Z" fill="#fff"/>
+      <ellipse cx="103.5" cy="117.2" rx="4.6" ry="7.4" transform="rotate(-24 103.5 117.2)" fill="#f3f6fb"/>
+      <ellipse cx="103.5" cy="117.2" rx="2.5" ry="4.3" transform="rotate(-24 103.5 117.2)" fill="#fff" stroke-width="1.15"/>
+    </g>
+
+    <!-- ===== CHI TIẾT 2: THANH TRUYỀN (TAY BIÊN) ===== -->
+    <g stroke-width="1.65">
+      <!-- Đầu nhỏ thanh truyền -->
+      <circle cx="165" cy="144" r="10.5" fill="#fff"/>
+      <circle cx="165" cy="144" r="5.5" fill="#f4f7fc" stroke-width="1.35"/>
+      <!-- Thân thanh truyền hình chữ I & nửa trên đầu to -->
+      <path d="M 159.5 153 L 156 190 L 143 195 L 143 205 L 150 205 C 151 196 157 192 165 192 C 173 192 179 196 180 205 L 187 205 L 187 195 L 174 190 L 170.5 153 Z" fill="#fff"/>
+      <!-- Gân lõm chữ I trên thân -->
+      <path d="M 162.2 157 L 160.2 187 L 169.8 187 L 167.8 157 Z" fill="#f5f8fd" stroke-width="1.15"/>
+      <!-- Lỗ lắp bu-lông 2 tai đầu to -->
+      <line x1="146.5" y1="196" x2="146.5" y2="205" stroke-width="1.1" stroke-dasharray="2 1.5"/>
+      <line x1="183.5" y1="196" x2="183.5" y2="205" stroke-width="1.1" stroke-dasharray="2 1.5"/>
+    </g>
+
+    <!-- ===== CHI TIẾT 6: BU-LÔNG THANH TRUYỀN ===== -->
+    <g stroke-width="1.5">
+      <!-- Đầu bu-lông -->
+      <rect x="188.5" y="152" width="11" height="5.5" rx="1.6" fill="#f2f6fc"/>
+      <line x1="191.5" y1="152" x2="191.5" y2="157.5" stroke-width="1"/>
+      <line x1="196.5" y1="152" x2="196.5" y2="157.5" stroke-width="1"/>
+      <!-- Thân bu-lông -->
+      <rect x="191.4" y="157.5" width="5.2" height="23" fill="#fff"/>
+      <!-- Phần ren dưới -->
+      <path d="M 191.4 180.5 L 191.4 189 L 194 190.5 L 196.6 189 L 196.6 180.5" fill="#fff"/>
+      <line x1="191.4" y1="182.5" x2="196.6" y2="183.2" stroke-width="1"/>
+      <line x1="191.4" y1="185" x2="196.6" y2="185.7" stroke-width="1"/>
+      <line x1="191.4" y1="187.5" x2="196.6" y2="188.2" stroke-width="1"/>
+    </g>
+
+    <!-- ===== CHI TIẾT 1: TRỤC KHUỶU (4 cổ khuỷu xiên từ trái-dưới lên phải-trên) ===== -->
+    <g stroke-width="1.6">
+      <!-- Bích đuôi trục khuỷu (phải trên) -->
+      <ellipse cx="294" cy="197" rx="10" ry="15" transform="rotate(-18 294 197)" fill="#f4f7fc"/>
+      <ellipse cx="290" cy="198.5" rx="10" ry="15" transform="rotate(-18 290 198.5)" fill="#fff"/>
+      <!-- Khuỷu 4 -->
+      <path d="M 264 195 C 272 191 282 197 284 209 C 285 219 278 227 269 224 L 258 214 Z" fill="#fff"/>
+      <path d="M 248 205 L 266 198 C 271 198 274 205 271 212 L 253 219 Z" fill="#f7f9fd"/>
+      <path d="M 240 201 C 249 197 259 204 260 216 C 261 226 254 234 245 231 L 235 220 Z" fill="#fff"/>
+      <!-- Cổ chính & Khuỷu 3 -->
+      <path d="M 225 214 L 243 207 C 248 207 251 214 248 221 L 230 228 Z" fill="#fff"/>
+      <path d="M 214 210 C 224 206 234 213 235 226 C 236 237 228 245 218 241 L 208 230 Z" fill="#fff"/>
+      <!-- Khuỷu 2 -->
+      <path d="M 197 224 L 217 216 C 222 216 225 224 221 231 L 201 239 Z" fill="#f7f9fd"/>
+      <path d="M 186 220 C 197 216 207 224 208 237 C 209 249 201 257 190 253 L 180 241 Z" fill="#fff"/>
+      <!-- Chốt khuỷu số 1 (ngay dưới thanh truyền) -->
+      <path d="M 152 238 L 185 225 C 192 225 196 234 192 243 L 159 256 Z" fill="#fff"/>
+      <!-- Lỗ dầu trên chốt khuỷu -->
+      <circle cx="171" cy="239" r="1.8" fill="#1c2942"/>
+      <!-- Má khuỷu trước & đối trọng -->
+      <path d="M 134 233 C 146 229 158 238 159 253 C 160 266 151 275 139 271 C 128 267 124 252 128 241 C 130 236 132 234 134 233 Z" fill="#fff"/>
+      <path d="M 122 242 C 133 238 144 247 145 261 C 146 273 137 281 126 277 L 116 266 Z" fill="#f6f9fe"/>
+      <!-- Đầu trục khuỷu (trái dưới) -->
+      <path d="M 88 265 L 122 251 C 128 251 132 259 128 268 L 94 282 Z" fill="#fff"/>
+      <ellipse cx="91" cy="273.5" rx="6.5" ry="9.5" transform="rotate(-18 91 273.5)" fill="#eef3fa"/>
+      <ellipse cx="91" cy="273.5" rx="3.2" ry="4.8" transform="rotate(-18 91 273.5)" fill="#fff" stroke-width="1.2"/>
+      <!-- Rãnh then đầu trục -->
+      <line x1="99" y1="262.5" x2="112" y2="257.2" stroke-width="1.3"/>
+      <line x1="100" y1="265" x2="113" y2="259.7" stroke-width="1.3"/>
+    </g>
+
+    <!-- ===== CHI TIẾT 7: BẠC LÓT ĐẦU TO THANH TRUYỀN ===== -->
+    <g stroke-width="1.55">
+      <path d="M 149 273 C 151 285 179 285 181 273 L 185 275 C 182 290 148 290 145 275 Z" fill="#eef3fb"/>
+      <path d="M 149 273 C 154 277 176 277 181 273" stroke-width="1.15"/>
+    </g>
+
+    <!-- ===== NẮP ĐẦU TO THANH TRUYỀN & ĐAI ỐC (phía dưới bạc lót) ===== -->
+    <g stroke-width="1.55">
+      <path d="M 141 294 L 149 294 C 150 305 180 305 181 294 L 189 294 L 189 301 L 182 304 C 176 314 154 314 148 304 L 141 301 Z" fill="#fff"/>
+      <line x1="145" y1="294" x2="145" y2="301" stroke-width="1.1" stroke-dasharray="2 1.5"/>
+      <line x1="185" y1="294" x2="185" y2="301" stroke-width="1.1" stroke-dasharray="2 1.5"/>
+      <!-- Đai ốc nhỏ phía dưới -->
+      <polygon points="161,322 169,322 171,326 169,330 161,330 159,326" fill="#f3f6fb" stroke-width="1.4"/>
+      <circle cx="165" cy="326" r="2" fill="#fff" stroke-width="1.1"/>
+    </g>
+
+    <!-- ===== ĐƯỜNG GIÓNG & CHÚ DẪN SỐ 1 – 7 ===== -->
+    <g stroke-width="1.2" stroke="#1c2942">
+      <!-- 4: Xéc măng (3 đường từ số 4 chỉ vào 3 vòng) -->
+      <line x1="226" y1="35" x2="192" y2="25" marker-end="url(#${mId})"/>
+      <line x1="226" y1="35.5" x2="192" y2="35.5" marker-end="url(#${mId})"/>
+      <line x1="226" y1="36" x2="192" y2="46.5" marker-end="url(#${mId})"/>
+      <!-- 5: Pít-tông -->
+      <line x1="226" y1="88" x2="193" y2="88" marker-end="url(#${mId})"/>
+      <!-- 3: Chốt pít-tông -->
+      <line x1="95" y1="91" x2="114" y2="103" marker-end="url(#${mId})"/>
+      <!-- 6: Bu-lông thanh truyền -->
+      <line x1="226" y1="140" x2="199" y2="161" marker-end="url(#${mId})"/>
+      <!-- 2: Thanh truyền -->
+      <line x1="106" y1="174" x2="157" y2="174" marker-end="url(#${mId})"/>
+      <!-- 1: Trục khuỷu -->
+      <line x1="77" y1="233" x2="107" y2="254" marker-end="url(#${mId})"/>
+      <!-- 7: Bạc lót đầu to thanh truyền -->
+      <line x1="226" y1="281" x2="185" y2="281" marker-end="url(#${mId})"/>
+    </g>
+  </g>
+
+  <!-- Nhãn số 1 – 7 -->
+  <g font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="16" font-weight="800" fill="#1c2942">
+    <text x="64" y="236">1</text>
+    <text x="92" y="179">2</text>
+    <text x="82" y="92">3</text>
+    <text x="232" y="41">4</text>
+    <text x="232" y="93">5</text>
+    <text x="232" y="143">6</text>
+    <text x="232" y="286">7</text>
+  </g>
+  <text x="180" y="351" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="14" fill="#334663">Hình 1</text>
+</svg>
+<figcaption>Hình 1 · Cơ cấu trục khuỷu – thanh truyền động cơ đốt trong (TE2001)</figcaption>
+</figure>`;
+}
+
+const BANK=[
+/* ==================== CÂU 1: TRẮC NGHIỆM 1 ĐÁP ÁN · MỖI CÂU LẶP LẠI HÌNH 1 ==================== */
+{
+  id:"C1-01",number:1,group:"C1",type:"choice",image:"hinh1",
+  originLabel:"Câu 1 · Chú dẫn Hình 1",
+  question:"Quan sát Hình 1, chi tiết được đánh số (1) là chi tiết nào của động cơ đốt trong?",
+  options:{A:"Trục khuỷu.",B:"Thanh truyền (tay biên).",C:"Trục cam.",D:"Bạc lót đầu to thanh truyền."},
+  answer:"A",
+  explain:"Trên Hình 1: chi tiết số (1) là Trục khuỷu (2 – Thanh truyền; 3 – Chốt pít-tông; 4 – Xéc măng; 5 – Pít-tông; 6 – Bu-lông thanh truyền; 7 – Bạc lót đầu to thanh truyền)."
+},
+{
+  id:"C1-02",number:2,group:"C1",type:"choice",image:"hinh1",
+  originLabel:"Câu 1 · Chú dẫn Hình 1",
+  question:"Quan sát Hình 1, chi tiết được đánh số (2) là chi tiết nào?",
+  options:{A:"Chốt pít-tông.",B:"Thanh truyền (tay biên).",C:"Bu-lông thanh truyền.",D:"Trục khuỷu."},
+  answer:"B",
+  explain:"Trên Hình 1: chi tiết số (2) là Thanh truyền (tay biên), nối giữa pít-tông (5) qua chốt pít-tông (3) với trục khuỷu (1)."
+},
+{
+  id:"C1-03",number:3,group:"C1",type:"choice",image:"hinh1",
+  originLabel:"Câu 1 · Chú dẫn Hình 1",
+  question:"Quan sát Hình 1, chi tiết được đánh số (3) là chi tiết nào?",
+  options:{A:"Bu-lông thanh truyền.",B:"Xéc măng dầu.",C:"Chốt pít-tông.",D:"Bạc lót đầu nhỏ thanh truyền."},
+  answer:"C",
+  explain:"Trên Hình 1: chi tiết số (3) là Chốt pít-tông, lắp xuyên qua lỗ bệ chốt trên pít-tông (5) và đầu nhỏ thanh truyền (2)."
+},
+{
+  id:"C1-04",number:4,group:"C1",type:"choice",image:"hinh1",
+  originLabel:"Câu 1 · Chú dẫn Hình 1",
+  question:"Quan sát Hình 1, chi tiết được đánh số (4) là chi tiết nào?",
+  options:{A:"Xéc măng (gồm xéc măng khí và xéc măng dầu).",B:"Bạc lót đầu to thanh truyền.",C:"Vòng đệm nắp máy.",D:"Chốt pít-tông."},
+  answer:"A",
+  explain:"Trên Hình 1: chi tiết số (4) là Xéc măng (gồm các xéc măng khí phía trên và xéc măng dầu phía dưới), lắp vào các rãnh trên đầu pít-tông (5)."
+},
+{
+  id:"C1-05",number:5,group:"C1",type:"choice",image:"hinh1",
+  originLabel:"Câu 1 · Chú dẫn Hình 1",
+  question:"Quan sát Hình 1, chi tiết được đánh số (5) là chi tiết nào?",
+  options:{A:"Xi-lanh.",B:"Xéc măng.",C:"Nắp đầu to thanh truyền.",D:"Pít-tông."},
+  answer:"D",
+  explain:"Trên Hình 1: chi tiết số (5) là Pít-tông."
+},
+{
+  id:"C1-06",number:6,group:"C1",type:"choice",image:"hinh1",
+  originLabel:"Câu 1 · Chú dẫn Hình 1",
+  question:"Quan sát Hình 1, chi tiết được đánh số (6) là chi tiết nào?",
+  options:{A:"Chốt pít-tông.",B:"Bu-lông thanh truyền (bu-lông đầu to thanh truyền).",C:"Đũa đẩy xupáp.",D:"Chốt khuỷu."},
+  answer:"B",
+  explain:"Trên Hình 1: chi tiết số (6) là Bu-lông thanh truyền (bu-lông đầu to thanh truyền), dùng để ghép nối nắp đầu to với thân thanh truyền."
+},
+{
+  id:"C1-07",number:7,group:"C1",type:"choice",image:"hinh1",
+  originLabel:"Câu 1 · Chú dẫn Hình 1",
+  question:"Quan sát Hình 1, chi tiết được đánh số (7) là chi tiết nào?",
+  options:{A:"Xéc măng dầu.",B:"Nắp quy-lát.",C:"Bạc lót đầu to thanh truyền.",D:"Bánh đà."},
+  answer:"C",
+  explain:"Trên Hình 1: chi tiết số (7) là Bạc lót đầu to thanh truyền (gồm hai nửa bạc trên và dưới), lắp giữa lỗ đầu to thanh truyền và chốt khuỷu."
+},
+{
+  id:"C1-08",number:8,group:"C1",type:"choice",image:"hinh1",
+  originLabel:"Câu 1 · Nhiệm vụ chi tiết",
+  question:"Nhiệm vụ chính của chi tiết số (1) – Trục khuỷu trên Hình 1 trong quá trình làm việc của động cơ đốt trong là gì?",
+  options:{
+    A:"Bao kín buồng cháy, ngăn khí cháy lọt xuống các-te và gạt dầu bôi trơn thừa.",
+    B:"Tiếp nhận lực từ pít-tông qua thanh truyền để biến đổi chuyển động tịnh tiến khứ hồi thành chuyển động quay tròn, tạo mô-men xoắn truyền ra bánh đà và hệ thống truyền lực.",
+    C:"Liên kết khớp bản lề giữa pít-tông và đầu nhỏ thanh truyền, cho phép thanh truyền lắc tương đối.",
+    D:"Ghép nối và kẹp chặt nắp đầu to với thân thanh truyền để cố định bạc lót."
+  },
+  answer:"B",
+  explain:"Trục khuỷu (1) tiếp nhận lực từ pít-tông truyền qua thanh truyền để biến đổi chuyển động tịnh tiến khứ hồi thành chuyển động quay tròn, tạo mô-men xoắn truyền ra bánh đà và hệ thống truyền lực đến các bánh xe chủ động."
+},
+{
+  id:"C1-09",number:9,group:"C1",type:"choice",image:"hinh1",
+  originLabel:"Câu 1 · Nhiệm vụ chi tiết",
+  question:"Ngoài nhiệm vụ tạo mô-men xoắn truyền ra bánh đà và hệ thống truyền lực, chi tiết số (1) – Trục khuỷu trên Hình 1 còn đảm nhận nhiệm vụ nào sau đây?",
+  options:{
+    A:"Trực tiếp tạo thành không gian buồng cháy cùng với nắp máy và xi-lanh.",
+    B:"Dẫn động các cơ cấu và hệ thống phụ của động cơ (cơ cấu phối khí, bơm dầu, bơm nước, máy phát điện, máy nén điều hòa…).",
+    C:"Tạo khe hở chứa màng dầu bôi trơn thủy động và dễ dàng thay thế khi mòn.",
+    D:"Dẫn hướng chuyển động tịnh tiến của pít-tông trong lòng xi-lanh."
+  },
+  answer:"B",
+  explain:"Trục khuỷu (1) đồng thời dẫn động các cơ cấu và hệ thống phụ của động cơ như cơ cấu phối khí, bơm dầu, bơm nước, máy phát điện, máy nén điều hòa…"
+},
+{
+  id:"C1-10",number:10,group:"C1",type:"choice",image:"hinh1",
+  originLabel:"Câu 1 · Nhiệm vụ chi tiết",
+  question:"Nhiệm vụ của chi tiết số (2) – Thanh truyền (tay biên) trên Hình 1 là gì?",
+  options:{
+    A:"Liên kết pít-tông với trục khuỷu; truyền lực khí thể từ pít-tông xuống chốt khuỷu ở kỳ cháy – giãn nở và truyền lực từ trục khuỷu lên pít-tông ở các kỳ nạp, nén, thải; phối hợp biến đổi chuyển động tịnh tiến và quay.",
+    B:"Chỉ truyền lực một chiều từ pít-tông xuống trục khuỷu trong cả 4 kỳ làm việc của động cơ.",
+    C:"Truyền phần lớn nhiệt từ pít-tông sang thành xi-lanh để làm mát pít-tông.",
+    D:"Giảm ma sát giữa chốt khuỷu và nắp đầu to, bảo vệ bề mặt chốt khuỷu."
+  },
+  answer:"A",
+  explain:"Thanh truyền (2) liên kết pít-tông với trục khuỷu; truyền lực khí thể xuống chốt khuỷu ở kỳ cháy – giãn nở và truyền lực ngược từ trục khuỷu lên pít-tông ở các kỳ nạp, nén, thải; phối hợp với trục khuỷu chuyển hóa chuyển động tịnh tiến thành chuyển động quay và ngược lại."
+},
+{
+  id:"C1-11",number:11,group:"C1",type:"choice",image:"hinh1",
+  originLabel:"Câu 1 · Nhiệm vụ chi tiết",
+  question:"Nhiệm vụ của chi tiết số (3) – Chốt pít-tông trên Hình 1 là gì?",
+  options:{
+    A:"Ghép nối nắp đầu to với thân thanh truyền và chịu lực kéo khi động cơ làm việc.",
+    B:"Gạt dầu bôi trơn thừa trên thành xi-lanh trở về các-te và ngăn dầu sục lên buồng cháy.",
+    C:"Liên kết khớp bản lề giữa pít-tông và đầu nhỏ thanh truyền, cho phép thanh truyền lắc tương đối so với pít-tông, đồng thời truyền lực khí thể và lực quán tính từ pít-tông sang thanh truyền.",
+    D:"Dẫn động cơ cấu phối khí và các hệ thống phụ trợ của động cơ."
+  },
+  answer:"C",
+  explain:"Chốt pít-tông (3) tạo liên kết khớp bản lề giữa pít-tông và đầu nhỏ thanh truyền, cho phép thanh truyền lắc tương đối so với pít-tông khi động cơ làm việc, đồng thời truyền lực khí thể và lực quán tính từ pít-tông sang thanh truyền."
+},
+{
+  id:"C1-12",number:12,group:"C1",type:"choice",image:"hinh1",
+  originLabel:"Câu 1 · Nhiệm vụ chi tiết",
+  question:"Trong chi tiết số (4) – Xéc măng trên Hình 1, nhiệm vụ của các xéc măng khí (phía trên) là gì?",
+  options:{
+    A:"Gạt dầu bôi trơn thừa trên thành xi-lanh trở về các-te và phân bố màng dầu mỏng bôi trơn.",
+    B:"Bao kín buồng cháy, ngăn khí cháy và hòa khí nén lọt xuống các-te; đồng thời truyền phần lớn nhiệt từ pít-tông sang thành xi-lanh để làm mát pít-tông.",
+    C:"Tạo khe hở chứa màng dầu bôi trơn thủy động cho chốt khuỷu.",
+    D:"Giữ cố định hai nửa bạc lót ôm khít chốt khuỷu."
+  },
+  answer:"B",
+  explain:"Xéc măng khí (phía trên của chi tiết 4) có nhiệm vụ bao kín buồng cháy, ngăn khí cháy và hòa khí nén lọt xuống các-te; đồng thời truyền phần lớn nhiệt từ pít-tông sang thành xi-lanh để làm mát pít-tông."
+},
+{
+  id:"C1-13",number:13,group:"C1",type:"choice",image:"hinh1",
+  originLabel:"Câu 1 · Nhiệm vụ chi tiết",
+  question:"Trong chi tiết số (4) – Xéc măng trên Hình 1, nhiệm vụ của xéc măng dầu (phía dưới) là gì?",
+  options:{
+    A:"Gạt dầu bôi trơn thừa trên thành xi-lanh trở về các-te, ngăn dầu sục lên buồng cháy, đồng thời phân bố màng dầu mỏng bôi trơn thành xi-lanh.",
+    B:"Truyền lực khí thể từ pít-tông sang thanh truyền ở kỳ cháy – giãn nở.",
+    C:"Chịu toàn bộ áp suất khí cháy sinh công và ngăn hòa khí nén lọt xuống các-te.",
+    D:"Biến đổi chuyển động tịnh tiến của pít-tông thành chuyển động quay của trục khuỷu."
+  },
+  answer:"A",
+  explain:"Xéc măng dầu (phía dưới của chi tiết 4) gạt dầu bôi trơn thừa trên thành xi-lanh trở về các-te, ngăn dầu sục lên buồng cháy, đồng thời phân bố màng dầu mỏng bôi trơn thành xi-lanh."
+},
+{
+  id:"C1-14",number:14,group:"C1",type:"choice",image:"hinh1",
+  originLabel:"Câu 1 · Nhiệm vụ chi tiết",
+  question:"Nhiệm vụ của chi tiết số (5) – Pít-tông trên Hình 1 là gì?",
+  options:{
+    A:"Cùng với xi-lanh và nắp máy tạo thành không gian buồng cháy; trực tiếp nhận áp suất khí cháy sinh công ở kỳ nổ để truyền lực qua chốt pít-tông và thanh truyền xuống trục khuỷu; thực hiện các quá trình nạp, nén, thải khí và dẫn hướng chuyển động tịnh tiến trong xi-lanh.",
+    B:"Lắp giữa lỗ đầu to thanh truyền và chốt khuỷu để giảm ma sát, tản nhiệt và bảo vệ bề mặt chốt khuỷu.",
+    C:"Liên kết khớp bản lề giữa pít-tông và đầu nhỏ thanh truyền để thanh truyền lắc tương đối.",
+    D:"Kẹp chặt nắp đầu to với thân thanh truyền và chịu lực quán tính lớn."
+  },
+  answer:"A",
+  explain:"Pít-tông (5) cùng xi-lanh và nắp máy tạo không gian buồng cháy; trực tiếp nhận áp suất khí cháy sinh công ở kỳ nổ để truyền lực qua chốt pít-tông và thanh truyền xuống trục khuỷu; thực hiện nạp, nén, thải khí và dẫn hướng chuyển động tịnh tiến trong xi-lanh."
+},
+{
+  id:"C1-15",number:15,group:"C1",type:"choice",image:"hinh1",
+  originLabel:"Câu 1 · Nhiệm vụ chi tiết",
+  question:"Nhiệm vụ của chi tiết số (6) – Bu-lông thanh truyền trên Hình 1 là gì?",
+  options:{
+    A:"Liên kết khớp bản lề giữa pít-tông và đầu nhỏ thanh truyền.",
+    B:"Tạo màng dầu bôi trơn thủy động và giảm mài mòn cho chốt khuỷu.",
+    C:"Ghép nối và kẹp chặt nắp đầu to với thân thanh truyền (cùng đai ốc), giữ cố định hai nửa bạc lót ôm khít chốt khuỷu, chịu lực kéo và lực quán tính lớn khi động cơ làm việc.",
+    D:"Dẫn động bơm dầu, bơm nước và máy phát điện từ trục khuỷu."
+  },
+  answer:"C",
+  explain:"Bu-lông thanh truyền (6) ghép nối và kẹp chặt nắp đầu to với thân thanh truyền (cùng đai ốc), giữ cố định hai nửa bạc lót ôm khít chốt khuỷu, chịu lực kéo và lực quán tính lớn khi động cơ làm việc."
+},
+{
+  id:"C1-16",number:16,group:"C1",type:"choice",image:"hinh1",
+  originLabel:"Câu 1 · Nhiệm vụ chi tiết",
+  question:"Nhiệm vụ của chi tiết số (7) – Bạc lót đầu to thanh truyền (gồm hai nửa bạc trên và dưới) trên Hình 1 là gì?",
+  options:{
+    A:"Bao kín buồng cháy và truyền nhiệt từ pít-tông sang thành xi-lanh.",
+    B:"Lắp giữa lỗ đầu to thanh truyền và chốt khuỷu để giảm ma sát, giảm mài mòn khi quay tương đối; tạo khe hở chứa màng dầu bôi trơn thủy động, tản nhiệt và bảo vệ bề mặt chốt khuỷu, dễ dàng thay thế khi mòn.",
+    C:"Kẹp chặt nắp đầu to với thân thanh truyền để chịu lực kéo và lực quán tính lớn.",
+    D:"Trực tiếp nhận áp suất khí cháy sinh công ở kỳ nổ và thực hiện các quá trình nạp, nén, thải."
+  },
+  answer:"B",
+  explain:"Bạc lót đầu to thanh truyền (7) lắp giữa lỗ đầu to thanh truyền và chốt khuỷu để giảm ma sát, giảm mài mòn khi quay tương đối; tạo khe hở chứa màng dầu bôi trơn thủy động, tản nhiệt, bảo vệ bề mặt chốt khuỷu và dễ dàng thay thế khi mòn."
+},
+
+/* ==================== CÂU 2: TRẮC NGHIỆM CHỌN NHIỀU ĐÁP ÁN ==================== */
+{
+  id:"C2-01",number:1,group:"C2",type:"multi",
+  originLabel:"Câu 2 · Kể tên nguồn động lực",
+  question:"Chọn TẤT CẢ các nguồn động lực thân thiện môi trường có thể thay thế (hoặc giảm phụ thuộc) động cơ đốt trong truyền thống trên ô tô theo tài liệu TE2001:",
+  options:{
+    A:"Ô tô điện chạy pin (BEV – Battery Electric Vehicle).",
+    B:"Ô tô lai điện (HEV và PHEV).",
+    C:"Ô tô điện dùng pin nhiên liệu hydro (FCEV – Fuel Cell Electric Vehicle).",
+    D:"Động cơ sử dụng nhiên liệu sạch, tái tạo và trung hòa carbon (nhiên liệu sinh học, CNG/LNG, H₂-ICE, e-fuel).",
+    E:"Nguồn năng lượng mặt trời hỗ trợ (SEV) tích hợp tấm pin quang điện.",
+    F:"Động cơ đốt ngoài sử dụng nồi hơi đốt than đá truyền thống."
+  },
+  answer:["A","B","C","D","E"],
+  explain:"Tài liệu TE2001 liệt kê đủ 5 nhóm nguồn động lực thân thiện môi trường: (1) Ô tô điện chạy pin BEV, (2) Ô tô lai điện HEV/PHEV, (3) Ô tô điện pin nhiên liệu hydro FCEV, (4) Động cơ sử dụng nhiên liệu sạch, tái tạo và trung hòa carbon, (5) Nguồn năng lượng mặt trời hỗ trợ SEV."
+},
+{
+  id:"C2-02",number:2,group:"C2",type:"multi",
+  originLabel:"Câu 2 · Xe điện chạy pin (BEV)",
+  question:"Chọn TẤT CẢ các phát biểu ĐÚNG về ô tô điện chạy pin (BEV – Battery Electric Vehicle):",
+  options:{
+    A:"Sử dụng hoàn toàn động cơ điện, cấp năng lượng từ bộ pin tích điện.",
+    B:"Sử dụng các công nghệ pin như Lithium-ion, LFP và đang tiến tới pin thể rắn…",
+    C:"Kết hợp đồng thời động cơ đốt trong với động cơ điện để tối ưu vùng làm việc.",
+    D:"Không phát thải trực tiếp tại ống xả, hiệu suất chuyển hóa năng lượng cao, vận hành êm ái và ít chi phí bảo dưỡng.",
+    E:"Tạo điện năng trực tiếp từ phản ứng điện hóa giữa khí hydro (H₂) và oxy (O₂)."
+  },
+  answer:["A","B","D"],
+  explain:"BEV sử dụng hoàn toàn động cơ điện từ bộ pin tích điện (Lithium-ion, LFP, tiến tới pin thể rắn…), có hiệu suất chuyển hóa năng lượng cao, không phát thải trực tiếp tại ống xả, vận hành êm ái và ít chi phí bảo dưỡng. (C là đặc điểm của HEV/PHEV; E là của FCEV)."
+},
+{
+  id:"C2-03",number:3,group:"C2",type:"multi",
+  originLabel:"Câu 2 · Xe lai điện (HEV/PHEV)",
+  question:"Chọn TẤT CẢ các đặc điểm và vai trò ĐÚNG của ô tô lai điện (HEV và PHEV):",
+  options:{
+    A:"Kết hợp động cơ đốt trong với một hoặc nhiều động cơ điện và bộ pin.",
+    B:"Giúp tối ưu vùng làm việc của động cơ đốt trong và thu hồi năng lượng phanh.",
+    C:"Hoàn toàn không sử dụng nhiên liệu lỏng hay động cơ đốt trong.",
+    D:"Giữ vai trò chuyển tiếp thực tế và quan trọng, đặc biệt tại các thị trường có hạ tầng trạm sạc và lưới điện chưa đồng bộ.",
+    E:"Giúp giảm đáng kể tiêu hao nhiên liệu và phát thải CO₂ trong khi vẫn đảm bảo tầm hoạt động dài và tính tiện dụng khi nạp nhiên liệu."
+  },
+  answer:["A","B","D","E"],
+  explain:"HEV/PHEV kết hợp động cơ đốt trong với một hoặc nhiều động cơ điện và bộ pin, giúp tối ưu vùng làm việc và thu hồi năng lượng phanh; giữ vai trò chuyển tiếp thực tế tại nơi hạ tầng sạc và lưới điện chưa đồng bộ, giảm tiêu hao nhiên liệu và CO₂ nhưng vẫn giữ tầm hoạt động dài, tiện nạp nhiên liệu."
+},
+{
+  id:"C2-04",number:4,group:"C2",type:"multi",
+  originLabel:"Câu 2 · Pin nhiên liệu hydro (FCEV)",
+  question:"Chọn TẤT CẢ các phát biểu ĐÚNG về ô tô điện dùng pin nhiên liệu hydro (FCEV – Fuel Cell Electric Vehicle):",
+  options:{
+    A:"Sử dụng phản ứng điện hóa giữa khí hydro (H₂) và oxy (O₂) để tạo điện năng cấp cho động cơ điện.",
+    B:"Sản phẩm thải trực tiếp chủ yếu là hơi nước (H₂O).",
+    C:"Có lợi thế nạp nhiên liệu nhanh và tầm hoạt động xa nên phù hợp với xe tải nặng, xe khách đường dài và vận tải thương mại.",
+    D:"Hiện nay đã hoàn toàn khắc phục được bài toán giá thành hydro xanh và có hạ tầng trạm nạp dày đặc hơn trạm xăng.",
+    E:"Hiện còn gặp thách thức về giá thành hydro xanh và hạ tầng trạm nạp.",
+    F:"Đốt trực tiếp hỗn hợp xăng pha chì trong xi-lanh để kéo máy phát điện."
+  },
+  answer:["A","B","C","E"],
+  explain:"FCEV dùng phản ứng điện hóa giữa H₂ và O₂ tạo điện năng cho động cơ điện, sản phẩm thải trực tiếp chủ yếu là hơi nước (H₂O). FCEV có lợi thế nạp nhanh và tầm hoạt động xa nên phù hợp xe tải nặng, xe khách đường dài, vận tải thương mại, nhưng còn gặp thách thức về giá thành hydro xanh và hạ tầng trạm nạp."
+},
+{
+  id:"C2-05",number:5,group:"C2",type:"multi",
+  originLabel:"Câu 2 · Nhiên liệu sạch & trung hòa carbon",
+  question:"Chọn TẤT CẢ các loại nhiên liệu thuộc nhóm “nhiên liệu sạch, tái tạo và trung hòa carbon” dùng cho động cơ theo tài liệu TE2001:",
+  options:{
+    A:"Nhiên liệu sinh học (ethanol sinh học E10/E85, biodiesel).",
+    B:"Khí thiên nhiên nén/hóa lỏng (CNG/LNG).",
+    C:"Hydro đốt trực tiếp (H₂-ICE).",
+    D:"Nhiên liệu tổng hợp (e-fuel).",
+    E:"Dầu nhiên liệu nặng hàm lượng lưu huỳnh cao (FO) dùng cho tàu biển cũ.",
+    F:"Than cám nghiền mịn."
+  },
+  answer:["A","B","C","D"],
+  explain:"Nhóm động cơ sử dụng nhiên liệu sạch, tái tạo và trung hòa carbon gồm: nhiên liệu sinh học (ethanol E10/E85, biodiesel), khí thiên nhiên nén/hóa lỏng (CNG/LNG), hydro đốt trực tiếp (H₂-ICE) và nhiên liệu tổng hợp (e-fuel)."
+},
+{
+  id:"C2-06",number:6,group:"C2",type:"multi",
+  originLabel:"Câu 2 · SEV & vai trò nhiên liệu bổ trợ",
+  question:"Chọn TẤT CẢ các nhận định ĐÚNG về nguồn năng lượng mặt trời hỗ trợ (SEV) và vai trò của nhiên liệu sinh học / e-fuel:",
+  options:{
+    A:"SEV tích hợp tấm pin quang điện trên nóc/thân xe để bổ sung điện năng trực tiếp cho hệ thống pin của xe điện.",
+    B:"Nhiên liệu sinh học và e-fuel đóng vai trò bổ trợ, giúp giảm phát thải cho đội xe động cơ đốt trong hiện hữu và các ứng dụng đặc thù.",
+    C:"Tấm pin mặt trời trên nóc xe đã đủ cung cấp 100% công suất cho xe tải nặng chạy đường dài ban đêm mà không cần pin lưu trữ.",
+    D:"Nhiên liệu sinh học và e-fuel chỉ dùng được cho xe điện chạy pin BEV."
+  },
+  answer:["A","B"],
+  explain:"SEV tích hợp tấm pin quang điện trên nóc/thân xe để bổ sung điện năng trực tiếp cho hệ thống pin xe điện. Nhiên liệu sinh học và e-fuel giữ vai trò bổ trợ, giúp giảm phát thải cho đội xe động cơ đốt trong hiện hữu và các ứng dụng đặc thù."
+},
+{
+  id:"C2-07",number:7,group:"C2",type:"multi",
+  originLabel:"Câu 2 · Xu hướng điện hóa BEV",
+  question:"Chọn TẤT CẢ các lý do khiến điện hóa bằng xe chạy pin (BEV) là xu hướng chủ đạo trong ngắn và trung hạn đối với xe du lịch, xe đô thị:",
+  options:{
+    A:"Hiệu suất chuyển hóa năng lượng cao.",
+    B:"Không phát thải trực tiếp tại ống xả, vận hành êm ái và ít chi phí bảo dưỡng.",
+    C:"Công nghệ pin đang tiến bộ nhanh về mật độ năng lượng, tốc độ sạc, độ an toàn và giảm giá thành.",
+    D:"Không cần bất kỳ hạ tầng lưới điện hay trạm sạc nào.",
+    E:"Có thể nạp đầy nhiên liệu bằng khí thiên nhiên nén CNG."
+  },
+  answer:["A","B","C"],
+  explain:"BEV là xu hướng chủ đạo trong ngắn và trung hạn với xe du lịch, xe đô thị nhờ: hiệu suất chuyển hóa năng lượng cao; không phát thải trực tiếp tại ống xả, vận hành êm ái, ít chi phí bảo dưỡng; và công nghệ pin tiến bộ nhanh về mật độ năng lượng, tốc độ sạc, độ an toàn và giảm giá thành."
+},
+{
+  id:"C2-08",number:8,group:"C2",type:"multi",
+  originLabel:"Câu 2 · Chính sách & vòng đời (LCA)",
+  question:"Chọn TẤT CẢ các nội dung ĐÚNG về xu hướng phát triển gắn liền với chính sách môi trường và bài toán vòng đời (LCA):",
+  options:{
+    A:"Lộ trình siết chặt tiêu chuẩn khí thải và mục tiêu trung hòa carbon (Net Zero) thúc đẩy quá trình chuyển đổi nhanh chóng.",
+    B:"Mức độ thân thiện môi trường thực chất của các nguồn động lực mới phụ thuộc lớn vào cơ cấu nguồn điện tái tạo.",
+    C:"Mức độ thân thiện môi trường thực chất phụ thuộc lớn vào quy trình sản xuất – tái chế pin và đầu tư hạ tầng đồng bộ.",
+    D:"Chỉ cần xe không có ống xả thì chắc chắn phát thải vòng đời (LCA) bằng 0 bất kể nguồn điện sản xuất từ đâu.",
+    E:"Bài toán vòng đời (LCA) không liên quan đến quy trình sản xuất hay tái chế pin."
+  },
+  answer:["A","B","C"],
+  explain:"Lộ trình siết chặt tiêu chuẩn khí thải và mục tiêu Net Zero thúc đẩy chuyển đổi nhanh chóng; tuy nhiên, mức độ thân thiện môi trường thực chất của các nguồn động lực mới phụ thuộc lớn vào cơ cấu nguồn điện tái tạo, quy trình sản xuất – tái chế pin và đầu tư hạ tầng đồng bộ."
+}
+];
+
+const byId=id=>document.getElementById(id);
+const $=byId;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const byQ=new Map(BANK.map(q=>[q.id,q]));
+const STORAGE='te2001_hust_p1_quiz_v1';
+const GROUPS=[
+  ['C1','Câu 1 · Cơ cấu trục khuỷu – thanh truyền','16 câu trắc nghiệm 1 đáp án · Lặp lại Hình 1 ở mỗi câu','fig','🖼️ Kèm Hình 1'],
+  ['C2','Câu 2 · Nguồn động lực thân thiện môi trường','8 câu trắc nghiệm chọn nhiều đáp án','multi','☑️ Chọn nhiều đáp án']
+];
+const labels=Object.fromEntries(GROUPS.map(g=>[g[0],g[1]]));
+const N=20;
+
+const emptyStore=()=>({
+  records:{},
+  history:[],
+  selectedGroups:['C1','C2'],
+  practice:null,
+  exam:null,
+  answerTiming:'after20',
+  search:''
+});
+
+let store=emptyStore(),mode='practice',moveTimer=null;
+
+function getStorage(){
+  try{
+    let saved=JSON.parse(localStorage.getItem(STORAGE)||'null');
+    if(saved&&typeof saved==='object'){
+      return {...emptyStore(),...saved,records:saved.records||{},history:Array.isArray(saved.history)?saved.history:[]};
+    }
+  }catch(e){}
+  return emptyStore();
+}
+function save(){
+  try{localStorage.setItem(STORAGE,JSON.stringify(store));}
+  catch(e){$('saveWarning').hidden=false;}
+}
+function newId(){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);}
+function shuffle(items){
+  let a=[...items];
+  for(let i=a.length-1;i>0;i--){
+    let j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function isMulti(q){return q&&q.type==='multi';}
+function sortKeys(arr){return [...new Set(Array.isArray(arr)?arr:[])].sort();}
+function isCorrectAnswer(q,ans){
+  if(!q||ans===undefined||ans===null)return false;
+  if(isMulti(q)){
+    const expected=sortKeys(q.answer);
+    const got=sortKeys(ans);
+    return got.length===expected.length&&expected.every((k,i)=>got[i]===k);
+  }
+  return ans===q.answer;
+}
+
+/* Một câu được tính là "đã hoàn tất/đã trả lời" khi:
+   - Với choice: session.selected[id] !== undefined
+   - Với multi:
+     + Ở chế độ khóa từng câu (practice hoặc exam immediate): đã bấm "Kiểm tra đáp án" (session.checked[id] === true)
+     + Ở chế độ làm hết đề rồi nộp (exam after20): đã chọn ít nhất 1 phương án */
+function isAnswered(session,id,isExamMode){
+  const q=byQ.get(id);
+  if(!session||!q)return false;
+  const val=session.selected[id];
+  if(!isMulti(q))return val!==undefined;
+  const hasPick=Array.isArray(val)&&val.length>0;
+  const needsConfirm=!isExamMode||session.answerTiming==='immediate';
+  return needsConfirm ? Boolean(session.checked&&session.checked[id]&&hasPick) : hasPick;
+}
+
+function countAnswered(session,isExamMode){
+  return session?session.queue.filter(id=>isAnswered(session,id,isExamMode)).length:0;
+}
+
+function grade(session,isExamMode){
+  let correct=0,wrong=0,blank=0,marked=0;
+  for(const id of session.queue){
+    const q=byQ.get(id);
+    if(!isAnswered(session,id,isExamMode)){blank++;continue;}
+    marked++;
+    if(isCorrectAnswer(q,session.selected[id]))correct++;else wrong++;
+  }
+  return {correct,wrong,blank,marked,total:session.queue.length};
+}
+
+function validGroups(keys){return [...new Set((Array.isArray(keys)?keys:[]).filter(k=>Object.hasOwn(labels,k)))];}
+function groupsFor(scope){
+  let selected=scope==='all'?GROUPS.map(g=>g[0]):Array.isArray(scope)?validGroups(scope):validGroups([scope]);
+  return BANK.filter(q=>selected.includes(q.group));
+}
+function filteredQuestions(groupIds){
+  let bank=groupsFor(groupIds);
+  const query=normalize(store.search||'');
+  if(query){
+    bank=bank.filter(q=>normalize(q.question+' '+Object.values(q.options).join(' ')+' '+(q.explain||'')).includes(query));
+  }
+  return bank;
+}
+
+function recordAttempt(id,answer){
+  const q=byQ.get(id);
+  const r=store.records[id]||{attempts:0,wrong:0,mastered:false,reviewed:false};
+  r.attempts=(Number(r.attempts)||0)+1;
+  r.reviewed=true;
+  r.last=answer;
+  if(isCorrectAnswer(q,answer))r.mastered=true;
+  else r.wrong=(Number(r.wrong)||0)+1;
+  r.updated=Date.now();
+  store.records[id]=r;
+}
+
+function setMode(next){
+  mode=next;
+  $('practiceArea').classList.toggle('section-hidden',mode!=='practice');
+  $('examArea').classList.toggle('section-hidden',mode!=='exam');
+  for(const [id,key] of [['tabPractice','practice'],['tabExam','exam']]){
+    $(id).classList.toggle('active',mode===key);
+    $(id).setAttribute('aria-pressed',String(mode===key));
+  }
+  footer();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function stats(){
+  const reviewed=BANK.filter(q=>store.records[q.id]?.reviewed).length;
+  const mastered=BANK.filter(q=>store.records[q.id]?.mastered).length;
+  $('stTotal').textContent=BANK.length;
+  $('stMastered').textContent=mastered;
+  $('stReview').textContent=reviewed;
+  $('stExams').textContent=store.history.length;
+  $('overallMeter').style.width=(100*mastered/BANK.length).toFixed(1)+'%';
+  $('statDescription').textContent=`Đã thuộc ${mastered}/${BANK.length} câu · Câu 1: ${BANK.filter(q=>q.group==='C1'&&store.records[q.id]?.mastered).length}/16 câu (kèm Hình 1) · Câu 2: ${BANK.filter(q=>q.group==='C2'&&store.records[q.id]?.mastered).length}/8 câu (chọn nhiều đáp án).`;
+}
+
+function groupPanel(){
+  const picked=validGroups(store.selectedGroups);
+  const count=filteredQuestions(picked).length;
+  $('selectedScope').textContent=`Đã chọn ${picked.length}/${GROUPS.length} phần · ${count} câu phù hợp`;
+  $('startPractice').disabled=!count;
+  $('startMistakes').disabled=!count;
+  $('groups').innerHTML=GROUPS.map(g=>{
+    const items=BANK.filter(q=>q.group===g[0]);
+    const mastered=items.filter(q=>store.records[q.id]?.mastered).length;
+    const active=picked.includes(g[0]);
+    return `<button class="lesson" type="button" aria-pressed="${active}" data-group="${g[0]}">
+      <div class="lesson-top">
+        <span class="priority-top">
+          <span class="lesson-title"><span class="selection-check" aria-hidden="true">✓</span>${esc(g[1])}</span>
+          <span class="priority-mini ${g[3]==='fig'?'fig':''}">${esc(g[4])}</span>
+        </span>
+        <strong>${mastered}/${items.length}</strong>
+      </div>
+      <small>${esc(g[2])}</small>
+      <div class="meter"><div style="width:${(mastered/items.length*100).toFixed(1)}%"></div></div>
+    </button>`;
+  }).join('');
+  $('groups').querySelectorAll('[data-group]').forEach(el=>{
+    el.onclick=()=>{
+      const id=el.dataset.group,arr=validGroups(store.selectedGroups);
+      store.selectedGroups=arr.includes(id)?arr.filter(g=>g!==id):[...arr,id];
+      save();groupPanel();
+    };
+  });
+}
+
+function tallyLabel(t){return `Đã làm ${t.marked}/${t.total} · Đúng ${t.correct} · Sai ${t.wrong}`;}
+
+function makePractice(onlyNeeds=false){
+  let pool=filteredQuestions(store.selectedGroups);
+  if(onlyNeeds)pool=pool.filter(q=>!store.records[q.id]?.mastered);
+  if(!pool.length)return alert(onlyNeeds?'Bạn đã làm đúng hết các câu trong phạm vi này!':'Không có câu phù hợp với bộ lọc đã chọn.');
+  if(store.practice&&countAnswered(store.practice,false)&&grade(store.practice,false).blank&&!confirm('Thay lượt ôn đang làm bằng lượt mới?'))return;
+  store.practice={queue:pool.map(q=>q.id),selected:{},checked:{},round:1,page:0,started:Date.now(),scope:[...store.selectedGroups],onlyNeeds};
+  save();renderPractice();footer();
+  $('practiceSession').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function showQuestion(q,index,session,isExamMode,reveal,locked,order){
+  const multi=isMulti(q);
+  const ans=session.selected[q.id];
+  const chosenSet=new Set(multi?(Array.isArray(ans)?ans:[]):(ans!==undefined?[ans]:[]));
+  const answered=isAnswered(session,q.id,isExamMode);
+  const original=Object.keys(q.options);
+  let keys=original;
+  if(Array.isArray(order)&&order.length===original.length&&new Set(order).size===original.length&&order.every(k=>original.includes(k))){
+    keys=order;
+  }
+  const correctSet=new Set(multi?q.answer:[q.answer]);
+  const isRight=reveal&&answered&&isCorrectAnswer(q,ans);
+  const isWrong=reveal&&answered&&!isRight;
+
+  const figureHtml=q.image==='hinh1'?renderFigure1((isExamMode?'ex-':'pr-')+q.id):'';
+
+  const optionsHtml=`<div class="opts">${keys.map((key,i)=>{
+    const letter=String.fromCharCode(65+i);
+    const isChosen=chosenSet.has(key);
+    const isAns=correctSet.has(key);
+    let cls=multi?'multi-opt':'';
+    let badge='';
+    if(reveal){
+      if(isAns&&isChosen){cls+=' right';if(multi)badge='<span class="opt-badge ok">✓ Đúng</span>';}
+      else if(isAns&&!isChosen){cls+=multi?' missed':' right';if(multi)badge='<span class="opt-badge miss">Thiếu ý đúng</span>';}
+      else if(!isAns&&isChosen){cls+=' wrong';if(multi)badge='<span class="opt-badge bad">✗ Chọn nhầm</span>';}
+    }else if(isChosen){
+      cls+=' selected';
+    }
+    const checkMarkup=multi?`<span class="check-box" aria-hidden="true">${isChosen?'✓':(reveal&&isAns?'!':'')}</span>`:'';
+    return `<button type="button" class="opt ${cls}" data-id="${esc(q.id)}" data-answer="${esc(key)}" ${locked?'disabled':''}>
+      ${checkMarkup}
+      <span class="letter">${letter}</span>
+      <span>${esc(q.options[key])}</span>
+      ${badge}
+    </button>`;
+  }).join('')}</div>`;
+
+  let multiConfirmBar='';
+  if(multi&&!locked){
+    const needsConfirm=!isExamMode||session.answerTiming==='immediate';
+    if(needsConfirm){
+      multiConfirmBar=`<div class="multi-bar">
+        <span class="multi-hint">Đã chọn <strong>${chosenSet.size}</strong> phương án · Chọn tất cả ý đúng rồi kiểm tra.</span>
+        <button type="button" class="btn primary small" data-confirm="${esc(q.id)}" ${chosenSet.size?'':'disabled'}>Kiểm tra đáp án</button>
+      </div>`;
+    }else{
+      multiConfirmBar=`<div class="multi-bar">
+        <span class="multi-hint">Câu chọn nhiều đáp án · Đang chọn <strong>${chosenSet.size}</strong> phương án (có thể sửa trước khi nộp).</span>
+      </div>`;
+    }
+  }
+
+  let feedbackHtml='';
+  if(reveal){
+    const correctLetters=keys
+      .map((k,i)=>correctSet.has(k)?String.fromCharCode(65+i):null)
+      .filter(Boolean);
+    if(multi){
+      const hit=[...chosenSet].filter(k=>correctSet.has(k)).length;
+      const wrongPick=[...chosenSet].filter(k=>!correctSet.has(k)).length;
+      const statusText=isRight
+        ? `✓ Chính xác hoàn toàn (${hit}/${correctSet.size} ý đúng)`
+        : `✗ Chưa đúng hoàn toàn (chọn đúng ${hit}/${correctSet.size} ý${wrongPick?`, chọn nhầm ${wrongPick} ý`:''})`;
+      feedbackHtml=`<div class="feedback ${isRight?'right':'wrong'}">
+        <div>${statusText} · Đáp án đúng: <strong>${correctLetters.join(', ')}</strong></div>
+        <div class="explain-box"><strong>Giải thích (TE2001):</strong> ${esc(q.explain)}</div>
+      </div>`;
+    }else{
+      const rightLetter=correctLetters[0];
+      feedbackHtml=`<div class="feedback ${isRight?'right':'wrong'}">
+        <div>${isRight?'✓ Chính xác':'✗ Chưa đúng'} · Đáp án đúng: <strong>${rightLetter}. ${esc(q.options[q.answer])}</strong></div>
+        <div class="explain-box"><strong>Giải thích (TE2001):</strong> ${esc(q.explain)}</div>
+      </div>`;
+    }
+  }
+
+  const chips=`<span class="chip">${esc(q.originLabel)} · Câu ${q.number}</span>`+
+    (multi?'<span class="chip multi-chip">☑️ Chọn nhiều đáp án</span>':'<span class="chip single-chip">● Trắc nghiệm 1 đáp án · Hình 1</span>')+
+    (store.records[q.id]?.mastered?'<span class="chip verified">✓ Đã thuộc</span>':'');
+
+  return `<article class="q-card ${isRight?'right':isWrong?'wrong':''}" id="question-${esc(q.id)}">
+    <div class="q-title"><span class="q-index">Câu ${index+1}</span>${chips}</div>
+    <p class="qtext">${esc(q.question)}</p>
+    ${figureHtml}
+    ${optionsHtml}
+    ${multiConfirmBar}
+    ${feedbackHtml}
+  </article>`;
+}
+
+function bindAnswers(container,onPick,onConfirm){
+  container.querySelectorAll('[data-id][data-answer]').forEach(el=>{
+    el.addEventListener('click',()=>onPick(el.dataset.id,el.dataset.answer));
+  });
+  container.querySelectorAll('[data-confirm]').forEach(el=>{
+    el.addEventListener('click',()=>onConfirm(el.dataset.confirm));
+  });
+}
+
+function sessionPage(session,id){
+  let index=session.queue.indexOf(id);
+  if(index>=0)session.page=Math.floor(index/N);
+}
+
+function moveNext(session,id,practice){
+  clearTimeout(moveTimer);
+  const ix=session.queue.indexOf(id);
+  if(ix<0)return;
+  let target=null;
+  for(let k=1;k<=session.queue.length;k++){
+    const next=session.queue[(ix+k)%session.queue.length];
+    if(!isAnswered(session,next,!practice)){target=next;break;}
+  }
+  if(!target)return;
+  moveTimer=setTimeout(()=>{
+    if(practice&&store.practice!==session||!practice&&store.exam!==session||mode!==(practice?'practice':'exam'))return;
+    if(practice){
+      const nextPage=Math.floor(session.queue.indexOf(target)/N);
+      if(session.page!==nextPage){session.page=nextPage;save();renderPractice();}
+    }
+    $('question-'+target)?.scrollIntoView({behavior:'smooth',block:'start'});
+  },650);
+}
+
+function pickPractice(id,value){
+  const s=store.practice,q=byQ.get(id);
+  if(!s||!q)return;
+  if(!s.checked)s.checked={};
+  if(isMulti(q)){
+    if(s.checked[id])return;
+    const cur=new Set(Array.isArray(s.selected[id])?s.selected[id]:[]);
+    if(cur.has(value))cur.delete(value);else cur.add(value);
+    s.selected[id]=[...cur];
+    save();renderPractice();
+    return;
+  }
+  if(s.selected[id]!==undefined)return;
+  clearTimeout(moveTimer);
+  s.selected[id]=value;
+  recordAttempt(id,value);
+  save();renderPractice();stats();groupPanel();
+  if(isCorrectAnswer(q,value))moveNext(s,id,true);
+}
+
+function confirmPracticeMulti(id){
+  const s=store.practice,q=byQ.get(id);
+  if(!s||!q||!isMulti(q))return;
+  if(!s.checked)s.checked={};
+  if(s.checked[id])return;
+  const picks=Array.isArray(s.selected[id])?s.selected[id]:[];
+  if(!picks.length)return;
+  clearTimeout(moveTimer);
+  s.checked[id]=true;
+  recordAttempt(id,picks);
+  save();renderPractice();stats();groupPanel();
+  if(isCorrectAnswer(q,picks))moveNext(s,id,true);
+}
+
+function practiceNavPage(p){
+  const s=store.practice;if(!s)return;
+  s.page=Math.max(0,Math.min(Math.ceil(s.queue.length/N)-1,p));
+  save();renderPractice();
+  $('practiceSession').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function renderPractice(){
+  const el=$('practiceSession'),s=store.practice;
+  if(!s){el.innerHTML='<div class="empty">Chọn ít nhất một phần phía trên rồi nhấn “Bắt đầu ôn tập”.</div>';footer();return;}
+  if(!s.checked)s.checked={};
+  const t=grade(s,false);
+  const pages=Math.ceil(s.queue.length/N);
+  const page=Math.min(s.page||0,pages-1);
+  const part=s.queue.slice(page*N,(page+1)*N).map(id=>byQ.get(id)).filter(Boolean);
+  let summary=`<section class="panel"><div class="session-top"><div><h3>Đang ôn ${s.queue.length} câu · Vòng ${s.round}</h3><p>${esc(tallyLabel(t))} · Chưa làm ${t.blank}</p></div><span class="tag">Trang ${page+1}/${pages}</span></div><div class="meter" style="margin-top:12px"><div style="width:${(100*t.marked/t.total).toFixed(1)}%"></div></div></section>`;
+  if(t.blank===0){
+    summary+=`<div class="notice ${t.wrong?'gold':'green'}">${t.wrong?'Bạn đã làm hết lượt. Bấm “Luyện lại câu sai” ở thanh dưới để củng cố.':'🎉 Xuất sắc! Bạn đã trả lời đúng toàn bộ câu trong lượt ôn này.'}</div>`;
+  }
+  el.innerHTML=summary+part.map((q,i)=>{
+    const done=isAnswered(s,q.id,false);
+    return showQuestion(q,page*N+i,s,false,done,done);
+  }).join('')+(pages>1?`<div class="panel page-nav"><button id="prevPage" class="btn outline" ${page===0?'disabled':''}>← 20 câu trước</button><span class="muted">Trang ${page+1}/${pages}</span><button id="nextPage" class="btn primary" ${page>=pages-1?'disabled':''}>20 câu tiếp →</button></div>`:'');
+  bindAnswers(el,pickPractice,confirmPracticeMulti);
+  if($('prevPage'))$('prevPage').onclick=()=>practiceNavPage(page-1);
+  if($('nextPage'))$('nextPage').onclick=()=>practiceNavPage(page+1);
+  footer();
+}
+
+function retryWrong(){
+  const s=store.practice;if(!s)return;
+  const t=grade(s,false);
+  if(t.blank)return alert('Hãy hoàn thành các câu chưa làm trước khi luyện lại câu sai.');
+  const failed=s.queue.filter(id=>!isCorrectAnswer(byQ.get(id),s.selected[id]));
+  if(!failed.length)return alert('Không còn câu sai trong lượt này.');
+  s.queue=failed;s.selected={};s.checked={};s.round++;s.page=0;
+  save();renderPractice();
+  $('practiceSession').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function makeExam(){
+  const scope=$('examScope').value;
+  const candidates=groupsFor(scope);
+  if(!candidates.length)return alert('Không có câu hỏi trong phạm vi đã chọn.');
+  const prior=store.exam;
+  if(prior&&!prior.submitted&&countAnswered(prior,true)&&!confirm('Bỏ đề thi đang làm để tạo đề mới?'))return;
+  const pool=shuffle(candidates).slice(0,Math.min(20,candidates.length));
+  store.exam={
+    id:newId(),
+    scope,
+    answerTiming:store.answerTiming,
+    queue:pool.map(q=>q.id),
+    selected:{},
+    checked:{},
+    optionOrder:Object.fromEntries(pool.map(q=>[q.id,shuffle(Object.keys(q.options))])),
+    started:Date.now(),
+    submitted:false
+  };
+  save();renderExam();footer();
+  $('examSession').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function pickExam(id,value){
+  const s=store.exam,q=byQ.get(id);
+  if(!s||!q||s.submitted||!s.queue.includes(id))return;
+  if(!s.checked)s.checked={};
+  const immediate=s.answerTiming==='immediate';
+  if(isMulti(q)){
+    if(immediate&&s.checked[id])return;
+    const cur=new Set(Array.isArray(s.selected[id])?s.selected[id]:[]);
+    if(cur.has(value))cur.delete(value);else cur.add(value);
+    s.selected[id]=[...cur];
+    save();renderExam();
+    return;
+  }
+  const already=s.selected[id]!==undefined;
+  if(already&&immediate)return;
+  clearTimeout(moveTimer);
+  s.selected[id]=value;
+  save();renderExam();
+  if(!already){
+    if(!immediate||isCorrectAnswer(q,value))moveNext(s,id,false);
+  }
+}
+
+function confirmExamMulti(id){
+  const s=store.exam,q=byQ.get(id);
+  if(!s||!q||!isMulti(q)||s.submitted||s.answerTiming!=='immediate')return;
+  if(!s.checked)s.checked={};
+  if(s.checked[id])return;
+  const picks=Array.isArray(s.selected[id])?s.selected[id]:[];
+  if(!picks.length)return;
+  clearTimeout(moveTimer);
+  s.checked[id]=true;
+  save();renderExam();
+  if(isCorrectAnswer(q,picks))moveNext(s,id,false);
+}
+
+function submitExam(){
+  const s=store.exam;if(!s||s.submitted)return;
+  const t=grade(s,true);
+  if(t.blank)return alert(`Còn ${t.blank} câu chưa trả lời / chưa xác nhận.`);
+  s.submitted=true;s.finished=Date.now();s.result=t;
+  for(const id of s.queue)recordAttempt(id,s.selected[id]);
+  store.history.unshift({id:s.id,time:s.finished,scope:s.scope,...t});
+  store.history=store.history.slice(0,100);
+  save();stats();groupPanel();renderExam();renderHistory();
+  $('examSession').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function renderExam(){
+  const el=$('examSession'),s=store.exam;
+  if(!s){el.innerHTML='<div class="empty">Chọn phạm vi và nhấn “Tạo đề mới” để bắt đầu.</div>';footer();return;}
+  if(!s.checked)s.checked={};
+  const t=grade(s,true);
+  const immediate=s.answerTiming==='immediate';
+  const total=s.queue.length;
+  let intro=`<section class="panel"><div class="session-top"><div><h3>Đề thi thử · ${total} câu</h3><p>Đã trả lời ${t.marked}/${total} · ${s.scope==='all'?'Toàn bộ 2 phần':labels[s.scope]||s.scope}</p></div><span class="tag">${s.submitted?'Đã nộp bài':immediate?'Xem đáp án ngay':'Xem đáp án sau khi nộp'}</span></div><div class="meter" style="margin-top:12px"><div style="width:${(100*t.marked/total).toFixed(1)}%"></div></div></section>`;
+  if(s.submitted){
+    const pct=total?Math.round(100*t.correct/total):0;
+    intro+=`<section class="summary-box"><div class="tiny muted">Kết quả bài thi thử TE2001</div><div class="summary-score ${pct>=70?'pass':''}">${t.correct}/${total} câu đúng (${pct}%)</div><div class="legend"><i>✓ Đúng: ${t.correct}</i><i>✗ Sai: ${t.wrong}</i></div><p class="tiny muted">Các câu chọn nhiều đáp án chỉ tính đúng khi chọn đủ và đúng tất cả các phương án. Kết quả đã lưu trên thiết bị.</p></section>`;
+  }else if(immediate){
+    intro+='<div class="notice">⚡ Câu 1 đáp án sẽ chấm ngay khi bấm; câu chọn nhiều đáp án bấm “Kiểm tra đáp án”. Câu đúng tự cuộn, câu sai dừng lại để xem giải thích.</div>';
+  }else{
+    intro+='<div class="notice">🔒 Bạn có thể thoải mái chọn/bỏ chọn lại trước khi nộp. Sau khi làm đủ số câu, bấm “Nộp bài và xem kết quả”.</div>';
+  }
+  el.innerHTML=intro+s.queue.map((id,i)=>{
+    const q=byQ.get(id);
+    const done=isAnswered(s,id,true);
+    const reveal=s.submitted||(immediate&&done);
+    const locked=s.submitted||(immediate&&done);
+    return showQuestion(q,i,s,true,reveal,locked,s.optionOrder?.[id]);
+  }).join('')+(!s.submitted?`<div class="panel row-between"><span class="muted">${t.blank?'Còn '+t.blank+' câu chưa hoàn thành.':'Đã hoàn thành đủ '+total+' câu.'}</span><button class="btn green" id="submitInside" ${t.blank?'disabled':''}>Nộp bài và xem kết quả</button></div>`:'');
+  bindAnswers(el,pickExam,confirmExamMulti);
+  if($('submitInside'))$('submitInside').onclick=submitExam;
+  footer();
+}
+
+function renderHistory(){
+  const el=$('examHistory');
+  if(!store.history.length){el.innerHTML='<span class="muted">Chưa có bài thi đã nộp.</span>';return;}
+  el.innerHTML=store.history.slice(0,15).map(x=>`<div class="row-between history-line"><span><strong>${x.correct}/${x.total} đúng</strong> · ${esc(x.scope==='all'?'Toàn bộ 2 phần':labels[x.scope]||'Phần chọn')}</span><span class="tiny muted">${esc(new Date(x.time).toLocaleString('vi-VN'))}</span></div>`).join('');
+}
+
+function footer(){
+  const s=mode==='practice'?store.practice:store.exam;
+  $('bottom').hidden=!s;
+  if(!s)return;
+  const isExamMode=mode==='exam';
+  const t=grade(s,isExamMode);
+  $('bottomInfo').textContent=`${isExamMode?'Luyện đề':'Ôn tập'} · ${t.marked}/${t.total} câu đã làm`;
+  $('jumpPending').disabled=t.blank===0;
+  $('retryErrors').hidden=!(mode==='practice'&&!t.blank&&t.wrong>0);
+  $('finishSession').textContent=mode==='practice'?'Tổng kết lượt ôn':s.submitted?'Đã nộp':'Nộp bài';
+  $('finishSession').disabled=isExamMode&&(s.submitted||t.blank>0);
+  $('restartSession').textContent=mode==='practice'?'Làm lại lượt ôn':'Tạo đề khác';
+}
+
+function jumpPending(){
+  const isExamMode=mode==='exam';
+  const s=isExamMode?store.exam:store.practice;
+  if(!s)return;
+  const id=s.queue.find(id=>!isAnswered(s,id,isExamMode));
+  if(!id)return;
+  if(!isExamMode){sessionPage(s,id);save();renderPractice();}
+  $('question-'+id)?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function roundSummary(){
+  const s=store.practice;if(!s)return;
+  const t=grade(s,false);
+  alert(`Kết quả lượt ôn:\nĐã làm: ${t.marked}/${t.total}\nĐúng: ${t.correct}\nSai: ${t.wrong}\nCòn chưa làm: ${t.blank}`);
+}
+
+function restart(){
+  if(mode==='practice'){
+    if(!store.practice)return;
+    if(!confirm('Làm lại lượt ôn này từ đầu?'))return;
+    store.practice.selected={};store.practice.checked={};store.practice.page=0;
+    save();renderPractice();
+  }else makeExam();
+}
+
+function saveBackup(){
+  const b={type:'te2001-p1-quiz-backup',version:1,exported:new Date().toISOString(),data:store};
+  const blob=new Blob([JSON.stringify(b,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='TE2001_P1_sao_luu_tien_do.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1200);
+  $('backupMessage').textContent='✓ Đã tạo bản sao lưu JSON.';
+}
+
+async function importBackup(e){
+  const f=e.target.files?.[0];if(!f)return;
+  try{
+    if(f.size>6e6)throw Error('File quá lớn');
+    const obj=JSON.parse(await f.text());
+    if(obj.type!=='te2001-p1-quiz-backup'||!obj.data||!obj.data.records)throw Error('Không đúng định dạng sao lưu TE2001');
+    if(!confirm('Nhập và gộp tiến độ từ file JSON này?'))return;
+    for(const [id,r] of Object.entries(obj.data.records)){
+      if(!byQ.has(id)||typeof r!=='object'||!r)continue;
+      const old=store.records[id]||{};
+      store.records[id]={
+        attempts:Math.max(+old.attempts||0,+r.attempts||0),
+        wrong:Math.max(+old.wrong||0,+r.wrong||0),
+        reviewed:!!(old.reviewed||r.reviewed),
+        mastered:!!(old.mastered||r.mastered),
+        last:(+r.updated||0)>(+old.updated||0)?r.last:old.last,
+        updated:Math.max(+old.updated||0,+r.updated||0)
+      };
+    }
+    const past=new Map(store.history.filter(x=>x&&x.id).map(x=>[x.id,x]));
+    for(const h of (Array.isArray(obj.data.history)?obj.data.history:[])){if(h&&h.id)past.set(h.id,h);}
+    store.history=[...past.values()].sort((a,b)=>b.time-a.time).slice(0,100);
+    save();renderAll();
+    $('backupMessage').textContent='✓ Đã gộp tiến độ thành công.';
+  }catch(err){
+    alert('Không nhập được bản sao lưu: '+err.message);
+  }finally{e.target.value='';}
+}
+
+function resetAllProgress(){
+  if(!confirm('Xóa toàn bộ tiến độ ôn tập và lịch sử thi thử trên thiết bị này?'))return;
+  store=emptyStore();save();renderAll();
+  $('backupMessage').textContent='✓ Đã đặt lại toàn bộ tiến độ.';
+}
+
+function renderAll(){stats();groupPanel();renderPractice();renderExam();renderHistory();footer();}
+
+$('tabPractice').onclick=()=>setMode('practice');
+$('tabExam').onclick=()=>setMode('exam');
+$('selectC1').onclick=()=>{store.selectedGroups=['C1'];save();groupPanel();};
+$('selectC2').onclick=()=>{store.selectedGroups=['C2'];save();groupPanel();};
+$('selectAllGroups').onclick=()=>{store.selectedGroups=GROUPS.map(g=>g[0]);save();groupPanel();};
+$('clearGroups').onclick=()=>{store.selectedGroups=[];save();groupPanel();};
+$('searchQuestion').oninput=e=>{store.search=e.target.value;save();groupPanel();};
+document.querySelectorAll('input[name="answerTiming"]').forEach(el=>el.onchange=e=>{if(e.target.checked){store.answerTiming=e.target.value;save();}});
+$('startPractice').onclick=()=>makePractice(false);
+$('startMistakes').onclick=()=>makePractice(true);
+$('newExam').onclick=makeExam;
+$('jumpPending').onclick=jumpPending;
+$('retryErrors').onclick=retryWrong;
+$('finishSession').onclick=()=>mode==='practice'?roundSummary():submitExam();
+$('restartSession').onclick=restart;
+$('exportProgress').onclick=saveBackup;
+$('importProgress').onchange=importBackup;
+$('resetProgress').onclick=resetAllProgress;
+window.addEventListener('storage',e=>{if(e.key===STORAGE){store=getStorage();renderAll();}});
+
+for(const g of GROUPS){$('examScope').add(new Option(`${g[1]} (${BANK.filter(q=>q.group===g[0]).length} câu)`,g[0]));}
+
+store=getStorage();
+store.selectedGroups=validGroups(store.selectedGroups);
+if(!store.selectedGroups.length)store.selectedGroups=['C1','C2'];
+$('searchQuestion').value=store.search||'';
+document.querySelector(`input[name="answerTiming"][value="${store.answerTiming==='immediate'?'immediate':'after20'}"]`).checked=true;
+
+function validSession(s){
+  return s&&typeof s==='object'&&Array.isArray(s.queue)&&s.queue.length&&s.queue.every(id=>byQ.has(id))&&s.selected&&typeof s.selected==='object';
+}
+if(!validSession(store.practice))store.practice=null;
+if(!validSession(store.exam))store.exam=null;
+
+renderAll();
+</script>
+</body>
+</html>
